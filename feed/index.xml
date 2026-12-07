@@ -1,4 +1,81 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.1.1">Jekyll</generator><link href="https://y.tsutsumi.io/feed/index.xml" rel="self" type="application/atom+xml" /><link href="https://y.tsutsumi.io/" rel="alternate" type="text/html" /><updated>2026-12-06T04:30:49+00:00</updated><id>https://y.tsutsumi.io/feed/index.xml</id><title type="html">Yusuke Tsutsumi</title><subtitle>My blog on software, productivity, and obsessively optimizing. I work at Google, ex-Zillow. Thoughts my own.</subtitle><entry><title type="html">Cohen’s Kappa</title><link href="https://y.tsutsumi.io/cohen-kappa/" rel="alternate" type="text/html" title="Cohen’s Kappa" /><published>2026-11-16T07:00:00+00:00</published><updated>2026-11-16T07:00:00+00:00</updated><id>https://y.tsutsumi.io/cohen-kappa</id><content type="html" xml:base="https://y.tsutsumi.io/cohen-kappa/"><![CDATA[<p>Cohen’s Kappa is pretty interesting - it’s a way to measure how much two independent classifiers agree, beyond what you’d expect by chance. It’s written out as:</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.1.1">Jekyll</generator><link href="https://y.tsutsumi.io/feed/index.xml" rel="self" type="application/atom+xml" /><link href="https://y.tsutsumi.io/" rel="alternate" type="text/html" /><updated>2026-12-07T04:52:08+00:00</updated><id>https://y.tsutsumi.io/feed/index.xml</id><title type="html">Yusuke Tsutsumi</title><subtitle>My blog on software, productivity, and obsessively optimizing. I work at Google, ex-Zillow. Thoughts my own.</subtitle><entry><title type="html">My coding style guide</title><link href="https://y.tsutsumi.io/coding-style-guide" rel="alternate" type="text/html" title="My coding style guide" /><published>2026-12-06T07:00:00+00:00</published><updated>2026-12-06T07:00:00+00:00</updated><id>https://y.tsutsumi.io/my-coding-style-guide</id><content type="html" xml:base="https://y.tsutsumi.io/coding-style-guide"><![CDATA[<p>I was reading the <a href="https://tigerstyle.dev/">tiger style</a> guide for coding, and it made me think about my own coding philosophy. I added a page here that I’ll update over time.</p>
+
+<ul>
+  <li>styleguides of note:
+    <ul>
+      <li>https://tigerstyle.dev/</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="general-structure">General structure</h2>
+
+<h2 id="code-organization">Code organization</h2>
+
+<ul>
+  <li>Put the user-facing functions near the top, then put the helpers for those functions directly after. This follows the general intuition to read some content top-down.</li>
+  <li>Have functions specifically dedicated to composition and branching logic, calling out to smaller, well named helper functions which have limited branching logic and I/O.
+    <ul>
+      <li>caveat: there may be very straightforward helper logic that is not used elsewhere. Inlining is ok in this situation.</li>
+    </ul>
+  </li>
+  <li>separate I/O functions from the composition / branching functions, which enables more granular unit testing.</li>
+</ul>
+
+<h2 id="functions">Functions</h2>
+
+<ul>
+  <li>favor a limited function length. Ideally under 70 lines (inspiration: tiger style)</li>
+</ul>
+
+<h3 id="preconditions-first">Preconditions first</h3>
+
+<p>Add assertions and preconditions to verify valid input. Try to do that validation as up front as possible. One exception may be when doing so would result in significant duplication of computation (e.g. data type processing or iteration).</p>
+
+<h3 id="favor-pure-functional-programming">Favor pure functional programming</h3>
+
+<p>functional programming tends to be much easier to test and understand that functions that include other concerns:</p>
+
+<ul>
+  <li>Deep control flow: this just makes it harder to reason about what the function does.</li>
+  <li>I/O in functions: this forces antipatterns like having to wrap content into a file / network call for unit tests.</li>
+</ul>
+
+<p>As such, multiple smaller helper functions are much easier to digest.</p>
+
+<h2 id="naming">Naming</h2>
+
+<ul>
+  <li>use types to determine the unit of measurement (e.g. alias types to enforce static checking of units).
+    <ul>
+      <li>Add the unit of measurement in the name as well (failsafe for the user in case implicit type casts can occur, or a user is not paying attention).</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="comments">Comments</h2>
+
+<ul>
+  <li>Use comments to explain why decisions were made.</li>
+  <li>If it’s easier to just read the code, don’t include a comment.</li>
+</ul>
+
+<h2 id="control-loops">Control loops</h2>
+
+<p>Inspired largely by tiger style:</p>
+
+<ul>
+  <li>bound control loops to some upper bound (asserting for unrealistic sizes).</li>
+</ul>
+
+<h2 id="memory">Memory</h2>
+
+<p>Inspired largely by tiger style:</p>
+
+<ul>
+  <li>prefer static memory allocation when sizes are known.</li>
+  <li>bound memory allocations by asserting for unrealistic sizes.</li>
+</ul>]]></content><author><name></name></author><category term="programming" /><summary type="html"><![CDATA[I was reading the tiger style guide for coding, and it made me think about my own coding philosophy. I added a page here that I’ll update over time.]]></summary></entry><entry><title type="html">Cohen’s Kappa</title><link href="https://y.tsutsumi.io/cohen-kappa/" rel="alternate" type="text/html" title="Cohen’s Kappa" /><published>2026-11-16T07:00:00+00:00</published><updated>2026-11-16T07:00:00+00:00</updated><id>https://y.tsutsumi.io/cohen-kappa</id><content type="html" xml:base="https://y.tsutsumi.io/cohen-kappa/"><![CDATA[<p>Cohen’s Kappa is pretty interesting - it’s a way to measure how much two independent classifiers agree, beyond what you’d expect by chance. It’s written out as:</p>
 
 <math display="block" class="tml-display" style="display:block math;"><mrow><mi>κ</mi><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mi>o</mi></msub><mo>−</mo><msub><mi>p</mi><mi>e</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>e</mi></msub></mrow></mfrac></mrow></math>
 
@@ -940,102 +1017,4 @@ similar to undelete and bring an old resource back.</p>
 
 <p>This would be similar to the <a href="https://aep.dev/162/">resource revision</a> pattern -
 where a design pattern is introduced by adding a new resource, not by augmenting
-standard methods.</p>]]></content><author><name></name></author><category term="coding" /><summary type="html"><![CDATA[This document serves as a corrolary to this issue on aep.dev, including my thoughts to remove the soft delete pattern.]]></summary></entry><entry><title type="html">Local, Parallel, and Autonomous: Building a Fully Agent-Generated Codebase</title><link href="https://y.tsutsumi.io/2026/03/30/agentic-orchestration-with-beads-and-lelouch/" rel="alternate" type="text/html" title="Local, Parallel, and Autonomous: Building a Fully Agent-Generated Codebase" /><published>2026-03-30T07:00:00+00:00</published><updated>2026-03-30T07:00:00+00:00</updated><id>https://y.tsutsumi.io/2026/03/30/agentic-orchestration-with-beads-and-lelouch</id><content type="html" xml:base="https://y.tsutsumi.io/2026/03/30/agentic-orchestration-with-beads-and-lelouch/"><![CDATA[<p>I’ve started a video series on agentic coding, and you can view the first video <a href="https://youtu.be/dXyPfslMLYE?si=uRz0qamR3sqWTW0i">here</a>. This is a short summary if you prefer a post instead!</p>
-
-<p>The agentic workflow is something I’m calling “local, parallel, and autonomous”.
-It’s a dive deep into making a whole codebase from scratch, completely
-hands-off.</p>
-
-<h4 id="the-core-attributes">The Core Attributes</h4>
-
-<p>The main pillars for this workflow are straightforward:</p>
-
-<ul>
-  <li><strong>Local:</strong> All the git worktrees run locally on my machine, avoiding the complications of remote execution.</li>
-  <li><strong>Parallel:</strong> It’s built to scale so multiple agents can work on different issues across multiple worktrees at the same time.</li>
-  <li><strong>Autonomous:</strong> The agents complete issues from start to finish without human intervention.</li>
-</ul>
-
-<h4 id="choosing-the-right-projects">Choosing the Right Projects</h4>
-
-<p>Let’s be clear: as of March 2026, there are a <em>lot</em> of risks with this approach. I wouldn’t confidently build and deploy a production SaaS web application this way because the necessary guardrails for safety and privacy requirements just aren’t there yet.</p>
-
-<p>Because of that, I choose self-contained, smaller projects. I’ve built a few codebases this way, including:</p>
-
-<ul>
-  <li>Small VS Code extensions (one to <a href="https://github.com/toumorokoshi/vscode-hivemind">synchronize my dotfiles</a>, another to add missing file operations).</li>
-  <li>A self-contained GitHub page that <a href="https://github.com/toumorokoshi/paste-as-simple-markdown">converts LaTeX to Markdown and plaintext</a>.</li>
-  <li><a href="https://github.com/toumorokoshi/lelouch/tree/main/docs">Lelouch</a>, the workload orchestrator I use for this very process.</li>
-</ul>
-
-<p>For more complex, large-scale systems, I still rely heavily on a manual cycle where the AI generates code and I heavily review it.</p>
-
-<h4 id="bootstrapping-setting-the-guardrails">Bootstrapping: Setting the Guardrails</h4>
-
-<p>To get things started, I wrote a repository called <a href="https://github.com/toumorokoshi/agentic-bootstrap">agentic-bootstrap</a> to provide the scaffolding. Inside its <code class="language-plaintext highlighter-rouge">templates/</code> directory, I keep generic rules that help agents stay on the rails.</p>
-
-<p>The bootstrap relies on a few key components:</p>
-
-<ul>
-  <li><strong>AGENTS.md:</strong> This file acts as the playbook. It tells agents to study the README first, ensures CI passes, enforces linting rules, and mandates that documentation is always updated.</li>
-  <li><strong>specs/:</strong> This directory holds design specifications. Splitting the design up limits the context an agent has to load to accomplish a particular task, separating the “designer” agent from the “executor” agent.</li>
-  <li><strong>Example Files:</strong> For the Heaptrack UI, I included a sample <code class="language-plaintext highlighter-rouge">.zst</code> file in the repo so the agent actually knows how to read the format it’s supposed to parse.</li>
-</ul>
-
-<h4 id="writing-specs-the-grill-approach">Writing Specs: The “Grill” Approach</h4>
-
-<p>When it’s time to write the overall design, you can write it yourself, but I
-used an approach called “grilling” to illustrate another, more agentic way to
-bootstrap.</p>
-
-<p>I tell the agent: <em>“Interview me about the purpose of this project”</em>. It asks me questions about architecture and UI, and I respond with my requirements—for example, that the app should be a purely client-side React app, include dark mode, and support drag-and-drop.</p>
-
-<p>The agent then writes out the design documents in the <code class="language-plaintext highlighter-rouge">specs/</code> directory. I usually do a quick offline review; for instance, the agent once hallucinated some weird typography requirements asking for “Apple’s clear glass” style, which I promptly deleted.</p>
-
-<h4 id="managing-the-queue-with-beads">Managing the Queue with Beads</h4>
-
-<p>For the issue database, I use a tool called Beads, created by Steve Yegge. It acts as a local database for issues, supports being reused across multiple work trees, and is highly agent-friendly with support for <code class="language-plaintext highlighter-rouge">--json</code> flags.</p>
-
-<p>You simply initialize it with <code class="language-plaintext highlighter-rouge">bd init --stealth</code>. From there, you can manage the queue:</p>
-
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">bd create</code> to make new issues.</li>
-  <li><code class="language-plaintext highlighter-rouge">bd update {id} --status=open</code> or <code class="language-plaintext highlighter-rouge">--status=closed</code> to manage state.</li>
-  <li><code class="language-plaintext highlighter-rouge">bd delete {id}</code> to remove them.</li>
-</ul>
-
-<p>I like to use a “thinking” model for a seeder prompt to write highly detailed initial issues, and I use the Beads VS Code extension to visually track what the agents are working on.</p>
-
-<h4 id="orchestration-with-lelouch">Orchestration with Lelouch</h4>
-
-<p>To orchestrate the workers, I wrote <a href="https://github.com/toumorokoshi/lelouch">Lelouch</a>. It’s effectively a way to run an agent, one per github worktree, pulling issues out of the Beads database.</p>
-
-<p>To initialize it just run <code class="language-plaintext highlighter-rouge">lelouch init</code> per worktree. It monitors your
-repositories, pulling open tasks from the Beads database by priority and
-dispatching them.</p>
-
-<p>I typically run Lelouch with the Gemini Flash model via CLI because it has a
-more forgiving usage limit. I also add a pre-prompt like <em>“run tests, commit,
-and push”</em> to make sure it follows through.</p>
-
-<p>When I run <code class="language-plaintext highlighter-rouge">lelouch run -v</code>, the loop begins. It moves issues to “in progress” and logs the agent’s responses directly into the working notes, so I can see exactly what it’s up to. It’s incredibly satisfying to just watch the issues update in the VS Code extension while the agents hum away.</p>
-
-<h4 id="handling-bugs-and-gaps">Handling Bugs and Gaps</h4>
-
-<p>The process isn’t perfect. During my Heaptrack build, the agent created a <code class="language-plaintext highlighter-rouge">gaps.md</code> file but failed to actually implement the missing features. I had to manually prompt it: <em>“There are gaps in gaps.md that are not yet implemented. Please create BD issues for them.”</em>.</p>
-
-<p>When I tested the UI, I found that the flame graph had sizing issues and the <code class="language-plaintext highlighter-rouge">.zst</code> file wasn’t loading properly.</p>
-
-<p>Fixing this is a matter of adding issues to the command line via <code class="language-plaintext highlighter-rouge">bd q "fix the
-bug with the zst file not outputting the flame graph"</code>. Lelouch immediately
-picks it up in the background.</p>
-
-<h4 id="takeaways-for-2026">Takeaways for 2026</h4>
-
-<p>I’ve done this with four or five projects now, and having a central issue database with parallel worker agents is a scalable model.</p>
-
-<p>I know that there’s been existing examples online of people who have done
-everything from write compilers over to full web browsers, and games with
-varying success. Despite that, I’m still skeptical and looking for ways to get it to be a consistent, high quality enough generator that it can be used for more production code. To get there, I think it’ll take more guardrails, especially security-related ones. Some projects are already using agents with a security persona to try to get there.</p>
-
-<p>But all technology has to start somewhere, and this workflow serves as an interesting baseline for my process I intend to grow.</p>]]></content><author><name></name></author><category term="coding" /><summary type="html"><![CDATA[I’ve started a video series on agentic coding, and you can view the first video here. This is a short summary if you prefer a post instead!]]></summary></entry></feed>
+standard methods.</p>]]></content><author><name></name></author><category term="coding" /><summary type="html"><![CDATA[This document serves as a corrolary to this issue on aep.dev, including my thoughts to remove the soft delete pattern.]]></summary></entry></feed>

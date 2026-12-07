@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>My coding style guide | Yusuke Tsutsumi</title>
+<meta name="generator" content="Jekyll v4.1.1" />
+<meta property="og:title" content="My coding style guide" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="I was reading the tiger style guide for coding, and it made me think about my own coding philosophy. I added a page here that I’ll update over time." />
+<meta property="og:description" content="I was reading the tiger style guide for coding, and it made me think about my own coding philosophy. I added a page here that I’ll update over time." />
+<link rel="canonical" href="https://y.tsutsumi.io/coding-style-guide" />
+<meta property="og:url" content="https://y.tsutsumi.io/coding-style-guide" />
+<meta property="og:site_name" content="Yusuke Tsutsumi" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-06T07:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="My coding style guide" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-06T07:00:00+00:00","datePublished":"2026-12-06T07:00:00+00:00","description":"I was reading the tiger style guide for coding, and it made me think about my own coding philosophy. I added a page here that I’ll update over time.","headline":"My coding style guide","mainEntityOfPage":{"@type":"WebPage","@id":"https://y.tsutsumi.io/coding-style-guide"},"url":"https://y.tsutsumi.io/coding-style-guide"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="https://y.tsutsumi.io/feed/index.xml" title="Yusuke Tsutsumi" /><script async src="https://www.googletagmanager.com/gtag/js?id=G-325KP61WS9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+
+  gtag('config', 'G-325KP61WS9');
+</script>
+</head><body class="layout--post"><header class="site-header">
+
+    <div class="wrapper"><a class="site-title" rel="author" href="/">Yusuke Tsutsumi</a><nav class="site-nav">
+            <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+            <label for="nav-trigger">
+                <span class="menu-icon">
+                    <svg viewBox="0 0 18 15" width="18px" height="15px">
+                        <path
+                            d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z" />
+                    </svg>
+                </span>
+            </label>
+
+            <div class="trigger">
+                <a class="page-link" href="/tag/coding/">Coding Posts</a>
+                <a class="page-link"
+                    href="https://nbviewer.jupyter.org/github/toumorokoshi/notebooks/tree/master/">Notebooks</a><a class="page-link" href="/resources/">Resources</a><a class="page-link" href="/about/">About Yusuke Tsutsumi</a></div>
+        </nav></div>
+    <style>
+        .gse-control-cse td {
+            border: 0;
+        }
+
+        td.gsc-input {
+            border: 0;
+        }
+
+        td.gsc-search-button {
+            border: 0;
+        }
+
+        table.gsc-input {
+            margin-bottom: 0;
+        }
+    </style>
+</header><main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        
+
+<div class="post-layout has-toc">
+<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+    <header class="post-header">
+        <h1 class="post-title p-name" itemprop="name headline">My coding style guide</h1>
+        <p class="post-meta"><time class="dt-published" datetime="2026-12-06T07:00:00+00:00" itemprop="datePublished">
+                Dec 6, 2026
+            </time></p>
+    </header>
+
+    <div class="post-content e-content" itemprop="articleBody">
+        <p>I was reading the <a href="https://tigerstyle.dev/">tiger style</a> guide for coding, and it made me think about my own coding philosophy. I added a page here that I’ll update over time.</p>
+
+<ul>
+  <li>styleguides of note:
+    <ul>
+      <li>https://tigerstyle.dev/</li>
+    </ul>
+  </li>
+</ul>
+                <h2 id="general-structure">   General structure <a href="#general-structure">#</a>   </h2>
+                    
+                <h2 id="code-organization">   Code organization <a href="#code-organization">#</a>   </h2>
+                    
+
+<ul>
+  <li>Put the user-facing functions near the top, then put the helpers for those functions directly after. This follows the general intuition to read some content top-down.</li>
+  <li>Have functions specifically dedicated to composition and branching logic, calling out to smaller, well named helper functions which have limited branching logic and I/O.
+    <ul>
+      <li>caveat: there may be very straightforward helper logic that is not used elsewhere. Inlining is ok in this situation.</li>
+    </ul>
+  </li>
+  <li>separate I/O functions from the composition / branching functions, which enables more granular unit testing.</li>
+</ul>
+                <h2 id="functions">   Functions <a href="#functions">#</a>   </h2>
+                    
+
+<ul>
+  <li>favor a limited function length. Ideally under 70 lines (inspiration: tiger style)</li>
+</ul>
+                <h3 id="preconditions-first">   Preconditions first <a href="#preconditions-first">#</a>   </h3>
+                    
+
+<p>Add assertions and preconditions to verify valid input. Try to do that validation as up front as possible. One exception may be when doing so would result in significant duplication of computation (e.g. data type processing or iteration).</p>
+                <h3 id="favor-pure-functional-programming">   Favor pure functional programming <a href="#favor-pure-functional-programming">#</a>   </h3>
+                    
+
+<p>functional programming tends to be much easier to test and understand that functions that include other concerns:</p>
+
+<ul>
+  <li>Deep control flow: this just makes it harder to reason about what the function does.</li>
+  <li>I/O in functions: this forces antipatterns like having to wrap content into a file / network call for unit tests.</li>
+</ul>
+
+<p>As such, multiple smaller helper functions are much easier to digest.</p>
+                <h2 id="naming">   Naming <a href="#naming">#</a>   </h2>
+                    
+
+<ul>
+  <li>use types to determine the unit of measurement (e.g. alias types to enforce static checking of units).
+    <ul>
+      <li>Add the unit of measurement in the name as well (failsafe for the user in case implicit type casts can occur, or a user is not paying attention).</li>
+    </ul>
+  </li>
+</ul>
+                <h2 id="comments">   Comments <a href="#comments">#</a>   </h2>
+                    
+
+<ul>
+  <li>Use comments to explain why decisions were made.</li>
+  <li>If it’s easier to just read the code, don’t include a comment.</li>
+</ul>
+                <h2 id="control-loops">   Control loops <a href="#control-loops">#</a>   </h2>
+                    
+
+<p>Inspired largely by tiger style:</p>
+
+<ul>
+  <li>bound control loops to some upper bound (asserting for unrealistic sizes).</li>
+</ul>
+                <h2 id="memory">   Memory <a href="#memory">#</a>   </h2>
+                    
+
+<p>Inspired largely by tiger style:</p>
+
+<ul>
+  <li>prefer static memory allocation when sizes are known.</li>
+  <li>bound memory allocations by asserting for unrealistic sizes.</li>
+</ul>
+    </div>
+
+    
+
+    <a class="u-url" href="/coding-style-guide" hidden></a>
+</article>
+
+
+<aside class="post-sidebar" aria-label="Table of contents">
+    <div class="post-sidebar-sticky">
+        <div class="post-toc-title">On this page</div>
+        <nav class="post-toc" aria-label="Table of Contents">
+            <ul class="post-toc-list"><li class="post-toc-item post-toc-level-2"><a href="#general-structure" class="post-toc-link">General structure</a></li><li class="post-toc-item post-toc-level-2"><a href="#code-organization" class="post-toc-link">Code organization</a></li><li class="post-toc-item post-toc-level-2"><a href="#functions" class="post-toc-link">Functions</a><ul class="post-toc-sublist"><li class="post-toc-item post-toc-level-3"><a href="#preconditions-first" class="post-toc-link">Preconditions first</a></li><li class="post-toc-item post-toc-level-3"><a href="#favor-pure-functional-programming" class="post-toc-link">Favor pure functional programming</a></li></ul></li><li class="post-toc-item post-toc-level-2"><a href="#naming" class="post-toc-link">Naming</a></li><li class="post-toc-item post-toc-level-2"><a href="#comments" class="post-toc-link">Comments</a></li><li class="post-toc-item post-toc-level-2"><a href="#control-loops" class="post-toc-link">Control loops</a></li><li class="post-toc-item post-toc-level-2"><a href="#memory" class="post-toc-link">Memory</a></li></ul>
+        </nav>
+    </div>
+</aside>
+
+</div>
+
+
+<script src="/assets/js/post-toc.js"></script>
+
+      </div>
+    </main><footer class="site-footer h-card">
+    <data class="u-url" href="/%20/"></data>
+
+    <div class="wrapper">
+
+        <div class="footer-col-wrapper">
+            <script async src="https://cse.google.com/cse.js?cx=014358564571565173111:hnnbq4j54cy"></script>
+            <div class="gcse-search"></div>
+        </div>
+        <div class="footer-col-wrapper">
+            <div class="footer-col">
+                <p class="feed-subscribe">
+                    <a href="/feed/index.xml">
+                        <svg class="svg-icon orange">
+                            <use xlink:href="/assets/minima-social-icons.svg#rss"></use>
+                        </svg><span>Subscribe</span>
+                    </a>
+                </p>
+            </div>
+            <div class="footer-col">
+                <p>My blog on software, productivity, and obsessively optimizing. I work at Google, ex-Zillow. Thoughts my own.</p>
+            </div>
+        </div>
+
+        <div class="social-links"><ul class="social-media-list"><li>
+  <a rel="me" href="https://bsky.app/profile/y.tsutsumi.io" target="_blank"
+    title="bluesky">
+    <svg class="svg-icon grey">
+      <use xlink:href="/assets/minima-social-icons.svg#bluesky"></use>
+    </svg>
+  </a>
+</li><li>
+  <a rel="me" href="https://github.com/toumorokoshi" target="_blank"
+    title="github">
+    <svg class="svg-icon grey">
+      <use xlink:href="/assets/minima-social-icons.svg#github"></use>
+    </svg>
+  </a>
+</li><li>
+  <a rel="me" href="https://www.linkedin.com/in/yusuke-tsutsumi" target="_blank"
+    title="linkedin">
+    <svg class="svg-icon grey">
+      <use xlink:href="/assets/minima-social-icons.svg#linkedin"></use>
+    </svg>
+  </a>
+</li></ul></div>
+
+    </div>
+    <script src="https://unpkg.com/mermaid@8.9.3/dist/mermaid.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "default",
+    });
+    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
+  });
+</script>
+
+</footer></body>
+
+</html>
