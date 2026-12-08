@@ -1,4 +1,69 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.1.1">Jekyll</generator><link href="https://y.tsutsumi.io/feed/index.xml" rel="self" type="application/atom+xml" /><link href="https://y.tsutsumi.io/" rel="alternate" type="text/html" /><updated>2026-12-07T04:52:08+00:00</updated><id>https://y.tsutsumi.io/feed/index.xml</id><title type="html">Yusuke Tsutsumi</title><subtitle>My blog on software, productivity, and obsessively optimizing. I work at Google, ex-Zillow. Thoughts my own.</subtitle><entry><title type="html">My coding style guide</title><link href="https://y.tsutsumi.io/coding-style-guide" rel="alternate" type="text/html" title="My coding style guide" /><published>2026-12-06T07:00:00+00:00</published><updated>2026-12-06T07:00:00+00:00</updated><id>https://y.tsutsumi.io/my-coding-style-guide</id><content type="html" xml:base="https://y.tsutsumi.io/coding-style-guide"><![CDATA[<p>I was reading the <a href="https://tigerstyle.dev/">tiger style</a> guide for coding, and it made me think about my own coding philosophy. I added a page here that I’ll update over time.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.1.1">Jekyll</generator><link href="https://y.tsutsumi.io/feed/index.xml" rel="self" type="application/atom+xml" /><link href="https://y.tsutsumi.io/" rel="alternate" type="text/html" /><updated>2026-12-08T08:48:41+00:00</updated><id>https://y.tsutsumi.io/feed/index.xml</id><title type="html">Yusuke Tsutsumi</title><subtitle>My blog on software, productivity, and obsessively optimizing. I work at Google, ex-Zillow. Thoughts my own.</subtitle><entry><title type="html">Software Engineering with Agents</title><link href="https://y.tsutsumi.io/software-engineering-with-agents/" rel="alternate" type="text/html" title="Software Engineering with Agents" /><published>2026-12-07T07:00:00+00:00</published><updated>2026-12-07T07:00:00+00:00</updated><id>https://y.tsutsumi.io/software-engineering-with-agents</id><content type="html" xml:base="https://y.tsutsumi.io/software-engineering-with-agents/"><![CDATA[<p>Software engineering has changed significantly in 2026. For many, code reviews are flooding our queue, and agents write most, if not all, of the code. In many cases, agents also find valuable insights in how to improve latency, improve features, and iteratively improve (hillclimb) on any goal that can be articulated with a discrete, non-boolean metric.</p>
+
+<p>So in this environment, how does an individual provide value? How do we work and find meaning when we’re so abstracted from code: the medium that we worked with for our whole careers?</p>
+
+<p>Giving this some thought, I think there is a path which allows engineers to spend their mental capacity to focus on bigger, just as interesting problems, while harnessing the ability of agents.</p>
+
+<h2 id="the-three-roles">The three roles</h2>
+
+<p>The three roles look something like this:</p>
+
+<ul>
+  <li>We are all agent engineers now: when we have a well scoped goal, we build loops and garden them to become efficient and autonomous. We also improve the development ecosystem so that contributions from others using agents are also high quality.</li>
+  <li>Unblock: using agents or by hand, find solutions to the next big problem where agents get stuck.</li>
+  <li>Explore: search, try experiments, and find the next problem.</li>
+</ul>
+
+<h2 id="we-are-all-agent-engineers-now">We are all agent engineers now</h2>
+
+<p>Agents, through multiple autoresearch loops (such as optimizing model training throughput, reducing latency, or hillclimbing on eval metrics), or maybe just one-shot prompts, have shown their ability to reason about a problem, investigate data, and find solutions. They do not tire, can search any data source available to them, and in their LLM’s latent space have insights and knowledge that likely spans beyond the knowledge or context that a human being can hold in their heads.</p>
+
+<p>It’s an inevitability that agents will outpace our ability to search, analyze, and discover issues. And, moral or human issues notwithstanding, organizations will want to harness them. Therefore, building the skillset to actually enable these agents is an extremely valuable, if not critical skill, to an organization. We must become loop engineers.</p>
+
+<p>So what does it mean to become a loop engineer? I view it mostly as doing whatever is necessary to ensure agents can successfully hillclimb, and ensure what they produce is of high quality.</p>
+
+<p>In practice, this looks like building our knowledge into agentic development:</p>
+
+<ul>
+  <li>Building code review agents that ensure agents receive guidance on best practices, and have a common design philosophy.</li>
+  <li>Adding more static verification and linting tooling, that agents cannot touch without permission. Building guard rails that ensure predictable agentic output.</li>
+  <li>Building observability and analysis tooling to help both agents and humans analyze a problem.</li>
+</ul>
+
+<p>Armed with these tools, we can use autoresearch or one-shot prompts to have agents produce solutions to problems quickly. The human reviews that best practices were followed, finds gaps, and improves the development environment so agents make fewer mistakes.</p>
+
+<pre><code class="language-mermaid">flowchart LR
+    A["Human defines goal &amp; environment"] --&gt; B["Agent runs autoresearch / one-shot prompts"]
+    B --&gt; C["Guardrails &amp; review agents check output"]
+    C --&gt; D["Human reviews gaps automation missed"]
+    D --&gt;|"Improve linters, observability, &amp; review agents"| A
+</code></pre>
+
+<p>This also helps, to some extent, the deluge of pull requests: our review is focused on finding what review agents or tooling misses, and we can build a continual loop to reduce the toil of review more and more.</p>
+
+<h2 id="unblocking">Unblocking</h2>
+
+<p>All autoresearch loops will eventually hit a dead end. This is where a human steps in, and provides that additional analysis and exploration to figure out where it got stuck, and why. There are many reasons why this happens.</p>
+
+<p>For example, agents can think too narrowly: in my training performance autoresearch loops, I see them get stuck on twiddling configuration on worker queues, pre-fetch queue lengths, etc., when they should be focused on fundamental software changes. We can further apply expertise to the agent about what types of changes will work, or what it needs to modify, to unblock.</p>
+
+<p>Sometimes, the loop and assumptions need to change: using model training again as an example, optimizing for training speed alone—without penalizing model performance regressions at the end—constricts the solution space (e.g., making training faster by hurting quality). So we need to adjust our evaluation methodology.</p>
+
+<h2 id="explore">Explore</h2>
+
+<p>Engineering the loop and unblocking likely won’t take all of our time. So with the time we have, we can spend our time exploring.</p>
+
+<p>Agents need new problems to solve. Or we have new challenges that are worth tackling. So we can use our time and energy to find these problems, find a sketch of a solution, and set off the next set of agents to solve it.</p>
+
+<p>If agent loops can be automated, then a significant majority of our time is still focused on this type of problem solving: we spend more time working on new, difficult problems, rather than focusing on keeping the lights on with the same patterns (e.g. using a framework properly, or adhering to performance best practices).</p>
+
+<h2 id="software-engineering-is-dead-long-live-software-engineering">Software engineering is dead, long live software engineering</h2>
+
+<p>Like many others, I have had existential dread about my job and career. It’s hard to let go of the way you worked, and providing value in the way that we have for so long.</p>
+
+<p>But I think the core value proposition, why we have humans at all, is still there: organizations hire engineers based on their ability to think critically about whether a solution applies to the problem at hand, think about longer time horizons, and use their experience, knowledge and creativity to analyze what tools and constraints are available and deliver something that truly helps an organization’s goals.</p>
+
+<p>Giving agents that responsibility is akin to having a teammate or a junior engineer take on that work: it should free the human up to go do more of this high level exploratory thinking, and apply their creativity and expertise to the bigger, more audacious problems that need a solution (or loop).</p>]]></content><author><name></name></author><category term="coding" /><summary type="html"><![CDATA[Software engineering has changed significantly in 2026. For many, code reviews are flooding our queue, and agents write most, if not all, of the code. In many cases, agents also find valuable insights in how to improve latency, improve features, and iteratively improve (hillclimb) on any goal that can be articulated with a discrete, non-boolean metric.]]></summary></entry><entry><title type="html">My coding style guide</title><link href="https://y.tsutsumi.io/coding-style-guide" rel="alternate" type="text/html" title="My coding style guide" /><published>2026-12-06T07:00:00+00:00</published><updated>2026-12-06T07:00:00+00:00</updated><id>https://y.tsutsumi.io/my-coding-style-guide</id><content type="html" xml:base="https://y.tsutsumi.io/coding-style-guide"><![CDATA[<p>I was reading the <a href="https://tigerstyle.dev/">tiger style</a> guide for coding, and it made me think about my own coding philosophy. I added a page here that I’ll update over time.</p>
 
 <ul>
   <li>styleguides of note:
@@ -934,87 +999,4 @@ including the full path, including the api name, which in turn would also includ
   <li>update protobuf guidance that all fields should be optional.</li>
   <li>the apply field should clarify whether it will use default values if a field is missing, or leave the field unmodified.</li>
   <li>the apply field should clarify that a request with required fields missing will reject the response.</li>
-</ul>]]></content><author><name></name></author><category term="coding" /><summary type="html"><![CDATA[The main concern I have with allow_missing is duplication. Does it overlap with some existing api, such as the new apply method?]]></summary></entry><entry><title type="html">Thoughts on Soft Delete</title><link href="https://y.tsutsumi.io/aep-soft-delete/" rel="alternate" type="text/html" title="Thoughts on Soft Delete" /><published>2026-06-22T07:00:00+00:00</published><updated>2026-06-22T07:00:00+00:00</updated><id>https://y.tsutsumi.io/aep-soft-delete</id><content type="html" xml:base="https://y.tsutsumi.io/aep-soft-delete/"><![CDATA[<p>This document serves as a corrolary to <a href="https://github.com/aep-dev/aeps/issues/111">this issue on
-aep.dev</a>, including my thoughts to
-remove the soft delete pattern.</p>
-
-<h2 id="the-background">The background</h2>
-
-<p>As of 2025-09-13, the aeps have a pattern in which one can “soft delete” a
-resource - where it not actually removed from a collection, but is actually
-flagged as deleted. This allows the resource to be recoverable later.</p>
-
-<p>The soft delete pattern, I believe, exists to serve the purpose of situations
-where recovery is desired, such as most situations where persistent data is
-stored:</p>
-
-<ul>
-  <li>A database, where recreating the resource does not restore any valuble data
-stored.</li>
-  <li>A filesystem, where a file may need to be recovered after the fact.</li>
-</ul>
-
-<h2 id="the-implementation-of-soft-delete-today">The implementation of soft delete today</h2>
-
-<p>The current implementation of AEPs’ soft delete boils down to the following:</p>
-
-<ol>
-  <li>a new custom method, <code class="language-plaintext highlighter-rouge">undelete</code>, on the resource.</li>
-  <li>an added field <code class="language-plaintext highlighter-rouge">show_deleted</code> to the <code class="language-plaintext highlighter-rouge">List</code> standard method, where resources
-are hidden unless specified.</li>
-  <li>an added field <code class="language-plaintext highlighter-rouge">show_deleted</code> to the <code class="language-plaintext highlighter-rouge">Get</code> standard method, where the resource will
-return 410 without it.</li>
-</ol>
-
-<p>There are a few other details (such as the usage of expiry_date) that are
-additional, but do not force any additional fields on the standard methods.</p>
-
-<h2 id="the-problems-soft-delete-is-not-compatible-with-declarative-clients">The problems: soft delete is not compatible with declarative clients</h2>
-
-<p>Declarative clients expect consistent resource-oriented operations on each
-resource - for simple CRUD on a resource, declarative clients are able to easily
-map each operation to the resource lifecycle.</p>
-
-<pre><code class="language-mermaid">graph LR
-  exists
-  not_exists
-  exists -- "update" --&gt; exists
-  not_exists -- "create" --&gt; exists
-  exists -- "delete" --&gt; not_exists
-</code></pre>
-
-<p>For soft delete, where would that fit in? Effectively it creates another state - soft deleted.</p>
-
-<pre><code class="language-mermaid">graph LR
-  exists
-  soft_deleted
-  not_exists
-  not_exists -- "create" --&gt; exists
-  exists -- "update" --&gt; exists
-  soft_delete -- "undelete" --&gt; exists
-  soft_delete -- "expiry hit" --&gt; not_exists
-</code></pre>
-
-<p>But this may also result in weird cases like:</p>
-
-<p>A resource “create” throwing an error because the resource is soft-deleted, and
-therefore exists. But a get would return a 404.</p>
-
-<h2 id="proposed-alternative">Proposed alternative</h2>
-
-<p>Since the primary use case is about backing up and enabling restoration of data,
-the proposal would be to replace these augmentations on the primary resource, to
-adding a second resource for “backups” or “snapshots”.</p>
-
-<p>The pattern would look something like:</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>/database/foo
-/database-snapshots/foo/snapshots/latest
-</code></pre></div></div>
-
-<p>The database-snapshot could be support a custom method, <code class="language-plaintext highlighter-rouge">restore</code>, that would be
-similar to undelete and bring an old resource back.</p>
-
-<p>This would be similar to the <a href="https://aep.dev/162/">resource revision</a> pattern -
-where a design pattern is introduced by adding a new resource, not by augmenting
-standard methods.</p>]]></content><author><name></name></author><category term="coding" /><summary type="html"><![CDATA[This document serves as a corrolary to this issue on aep.dev, including my thoughts to remove the soft delete pattern.]]></summary></entry></feed>
+</ul>]]></content><author><name></name></author><category term="coding" /><summary type="html"><![CDATA[The main concern I have with allow_missing is duplication. Does it overlap with some existing api, such as the new apply method?]]></summary></entry></feed>

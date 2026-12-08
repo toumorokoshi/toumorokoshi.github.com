@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Software Engineering with Agents | Yusuke Tsutsumi</title>
+<meta name="generator" content="Jekyll v4.1.1" />
+<meta property="og:title" content="Software Engineering with Agents" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Software engineering has changed significantly in 2026. For many, code reviews are flooding our queue, and agents write most, if not all, of the code. In many cases, agents also find valuable insights in how to improve latency, improve features, and iteratively improve (hillclimb) on any goal that can be articulated with a discrete, non-boolean metric." />
+<meta property="og:description" content="Software engineering has changed significantly in 2026. For many, code reviews are flooding our queue, and agents write most, if not all, of the code. In many cases, agents also find valuable insights in how to improve latency, improve features, and iteratively improve (hillclimb) on any goal that can be articulated with a discrete, non-boolean metric." />
+<link rel="canonical" href="https://y.tsutsumi.io/software-engineering-with-agents/" />
+<meta property="og:url" content="https://y.tsutsumi.io/software-engineering-with-agents/" />
+<meta property="og:site_name" content="Yusuke Tsutsumi" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-07T07:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Software Engineering with Agents" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-07T07:00:00+00:00","datePublished":"2026-12-07T07:00:00+00:00","description":"Software engineering has changed significantly in 2026. For many, code reviews are flooding our queue, and agents write most, if not all, of the code. In many cases, agents also find valuable insights in how to improve latency, improve features, and iteratively improve (hillclimb) on any goal that can be articulated with a discrete, non-boolean metric.","headline":"Software Engineering with Agents","mainEntityOfPage":{"@type":"WebPage","@id":"https://y.tsutsumi.io/software-engineering-with-agents/"},"url":"https://y.tsutsumi.io/software-engineering-with-agents/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="https://y.tsutsumi.io/feed/index.xml" title="Yusuke Tsutsumi" /><script async src="https://www.googletagmanager.com/gtag/js?id=G-325KP61WS9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+
+  gtag('config', 'G-325KP61WS9');
+</script>
+</head><body class="layout--post"><header class="site-header">
+
+    <div class="wrapper"><a class="site-title" rel="author" href="/">Yusuke Tsutsumi</a><nav class="site-nav">
+            <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+            <label for="nav-trigger">
+                <span class="menu-icon">
+                    <svg viewBox="0 0 18 15" width="18px" height="15px">
+                        <path
+                            d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z" />
+                    </svg>
+                </span>
+            </label>
+
+            <div class="trigger">
+                <a class="page-link" href="/tag/coding/">Coding Posts</a>
+                <a class="page-link"
+                    href="https://nbviewer.jupyter.org/github/toumorokoshi/notebooks/tree/master/">Notebooks</a><a class="page-link" href="/resources/">Resources</a><a class="page-link" href="/about/">About Yusuke Tsutsumi</a></div>
+        </nav></div>
+    <style>
+        .gse-control-cse td {
+            border: 0;
+        }
+
+        td.gsc-input {
+            border: 0;
+        }
+
+        td.gsc-search-button {
+            border: 0;
+        }
+
+        table.gsc-input {
+            margin-bottom: 0;
+        }
+    </style>
+</header><main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        
+
+<div class="post-layout has-toc">
+<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+    <header class="post-header">
+        <h1 class="post-title p-name" itemprop="name headline">Software Engineering with Agents</h1>
+        <p class="post-meta"><time class="dt-published" datetime="2026-12-07T07:00:00+00:00" itemprop="datePublished">
+                Dec 7, 2026
+            </time></p>
+    </header>
+
+    <div class="post-content e-content" itemprop="articleBody">
+        <p>Software engineering has changed significantly in 2026. For many, code reviews are flooding our queue, and agents write most, if not all, of the code. In many cases, agents also find valuable insights in how to improve latency, improve features, and iteratively improve (hillclimb) on any goal that can be articulated with a discrete, non-boolean metric.</p>
+
+<p>So in this environment, how does an individual provide value? How do we work and find meaning when we’re so abstracted from code: the medium that we worked with for our whole careers?</p>
+
+<p>Giving this some thought, I think there is a path which allows engineers to spend their mental capacity to focus on bigger, just as interesting problems, while harnessing the ability of agents.</p>
+                <h2 id="the-three-roles">   The three roles <a href="#the-three-roles">#</a>   </h2>
+                    
+
+<p>The three roles look something like this:</p>
+
+<ul>
+  <li>We are all agent engineers now: when we have a well scoped goal, we build loops and garden them to become efficient and autonomous. We also improve the development ecosystem so that contributions from others using agents are also high quality.</li>
+  <li>Unblock: using agents or by hand, find solutions to the next big problem where agents get stuck.</li>
+  <li>Explore: search, try experiments, and find the next problem.</li>
+</ul>
+                <h2 id="we-are-all-agent-engineers-now">   We are all agent engineers now <a href="#we-are-all-agent-engineers-now">#</a>   </h2>
+                    
+
+<p>Agents, through multiple autoresearch loops (such as optimizing model training throughput, reducing latency, or hillclimbing on eval metrics), or maybe just one-shot prompts, have shown their ability to reason about a problem, investigate data, and find solutions. They do not tire, can search any data source available to them, and in their LLM’s latent space have insights and knowledge that likely spans beyond the knowledge or context that a human being can hold in their heads.</p>
+
+<p>It’s an inevitability that agents will outpace our ability to search, analyze, and discover issues. And, moral or human issues notwithstanding, organizations will want to harness them. Therefore, building the skillset to actually enable these agents is an extremely valuable, if not critical skill, to an organization. We must become loop engineers.</p>
+
+<p>So what does it mean to become a loop engineer? I view it mostly as doing whatever is necessary to ensure agents can successfully hillclimb, and ensure what they produce is of high quality.</p>
+
+<p>In practice, this looks like building our knowledge into agentic development:</p>
+
+<ul>
+  <li>Building code review agents that ensure agents receive guidance on best practices, and have a common design philosophy.</li>
+  <li>Adding more static verification and linting tooling, that agents cannot touch without permission. Building guard rails that ensure predictable agentic output.</li>
+  <li>Building observability and analysis tooling to help both agents and humans analyze a problem.</li>
+</ul>
+
+<p>Armed with these tools, we can use autoresearch or one-shot prompts to have agents produce solutions to problems quickly. The human reviews that best practices were followed, finds gaps, and improves the development environment so agents make fewer mistakes.</p>
+
+<pre><code class="language-mermaid">flowchart LR
+    A["Human defines goal &amp; environment"] --&gt; B["Agent runs autoresearch / one-shot prompts"]
+    B --&gt; C["Guardrails &amp; review agents check output"]
+    C --&gt; D["Human reviews gaps automation missed"]
+    D --&gt;|"Improve linters, observability, &amp; review agents"| A
+</code></pre>
+
+<p>This also helps, to some extent, the deluge of pull requests: our review is focused on finding what review agents or tooling misses, and we can build a continual loop to reduce the toil of review more and more.</p>
+                <h2 id="unblocking">   Unblocking <a href="#unblocking">#</a>   </h2>
+                    
+
+<p>All autoresearch loops will eventually hit a dead end. This is where a human steps in, and provides that additional analysis and exploration to figure out where it got stuck, and why. There are many reasons why this happens.</p>
+
+<p>For example, agents can think too narrowly: in my training performance autoresearch loops, I see them get stuck on twiddling configuration on worker queues, pre-fetch queue lengths, etc., when they should be focused on fundamental software changes. We can further apply expertise to the agent about what types of changes will work, or what it needs to modify, to unblock.</p>
+
+<p>Sometimes, the loop and assumptions need to change: using model training again as an example, optimizing for training speed alone—without penalizing model performance regressions at the end—constricts the solution space (e.g., making training faster by hurting quality). So we need to adjust our evaluation methodology.</p>
+                <h2 id="explore">   Explore <a href="#explore">#</a>   </h2>
+                    
+
+<p>Engineering the loop and unblocking likely won’t take all of our time. So with the time we have, we can spend our time exploring.</p>
+
+<p>Agents need new problems to solve. Or we have new challenges that are worth tackling. So we can use our time and energy to find these problems, find a sketch of a solution, and set off the next set of agents to solve it.</p>
+
+<p>If agent loops can be automated, then a significant majority of our time is still focused on this type of problem solving: we spend more time working on new, difficult problems, rather than focusing on keeping the lights on with the same patterns (e.g. using a framework properly, or adhering to performance best practices).</p>
+                <h2 id="software-engineering-is-dead-long-live-software-engineering">   Software engineering is dead, long live software engineering <a href="#software-engineering-is-dead-long-live-software-engineering">#</a>   </h2>
+                    
+
+<p>Like many others, I have had existential dread about my job and career. It’s hard to let go of the way you worked, and providing value in the way that we have for so long.</p>
+
+<p>But I think the core value proposition, why we have humans at all, is still there: organizations hire engineers based on their ability to think critically about whether a solution applies to the problem at hand, think about longer time horizons, and use their experience, knowledge and creativity to analyze what tools and constraints are available and deliver something that truly helps an organization’s goals.</p>
+
+<p>Giving agents that responsibility is akin to having a teammate or a junior engineer take on that work: it should free the human up to go do more of this high level exploratory thinking, and apply their creativity and expertise to the bigger, more audacious problems that need a solution (or loop).</p>
+    </div>
+
+    
+    <script type="module" src="https://esm.sh/gh/loueed/bsky@v1.0.0/comments"></script>
+    <bsky-comments post=""></bsky-comments>
+    
+
+    <a class="u-url" href="/software-engineering-with-agents/" hidden></a>
+</article>
+
+
+<aside class="post-sidebar" aria-label="Table of contents">
+    <div class="post-sidebar-sticky">
+        <div class="post-toc-title">On this page</div>
+        <nav class="post-toc" aria-label="Table of Contents">
+            <ul class="post-toc-list"><li class="post-toc-item post-toc-level-2"><a href="#the-three-roles" class="post-toc-link">The three roles</a></li><li class="post-toc-item post-toc-level-2"><a href="#we-are-all-agent-engineers-now" class="post-toc-link">We are all agent engineers now</a></li><li class="post-toc-item post-toc-level-2"><a href="#unblocking" class="post-toc-link">Unblocking</a></li><li class="post-toc-item post-toc-level-2"><a href="#explore" class="post-toc-link">Explore</a></li><li class="post-toc-item post-toc-level-2"><a href="#software-engineering-is-dead-long-live-software-engineering" class="post-toc-link">Software engineering is dead, long live software engineering</a></li></ul>
+        </nav>
+    </div>
+</aside>
+
+</div>
+
+
+<script src="/assets/js/post-toc.js"></script>
+
+      </div>
+    </main><footer class="site-footer h-card">
+    <data class="u-url" href="/%20/"></data>
+
+    <div class="wrapper">
+
+        <div class="footer-col-wrapper">
+            <script async src="https://cse.google.com/cse.js?cx=014358564571565173111:hnnbq4j54cy"></script>
+            <div class="gcse-search"></div>
+        </div>
+        <div class="footer-col-wrapper">
+            <div class="footer-col">
+                <p class="feed-subscribe">
+                    <a href="/feed/index.xml">
+                        <svg class="svg-icon orange">
+                            <use xlink:href="/assets/minima-social-icons.svg#rss"></use>
+                        </svg><span>Subscribe</span>
+                    </a>
+                </p>
+            </div>
+            <div class="footer-col">
+                <p>My blog on software, productivity, and obsessively optimizing. I work at Google, ex-Zillow. Thoughts my own.</p>
+            </div>
+        </div>
+
+        <div class="social-links"><ul class="social-media-list"><li>
+  <a rel="me" href="https://bsky.app/profile/y.tsutsumi.io" target="_blank"
+    title="bluesky">
+    <svg class="svg-icon grey">
+      <use xlink:href="/assets/minima-social-icons.svg#bluesky"></use>
+    </svg>
+  </a>
+</li><li>
+  <a rel="me" href="https://github.com/toumorokoshi" target="_blank"
+    title="github">
+    <svg class="svg-icon grey">
+      <use xlink:href="/assets/minima-social-icons.svg#github"></use>
+    </svg>
+  </a>
+</li><li>
+  <a rel="me" href="https://www.linkedin.com/in/yusuke-tsutsumi" target="_blank"
+    title="linkedin">
+    <svg class="svg-icon grey">
+      <use xlink:href="/assets/minima-social-icons.svg#linkedin"></use>
+    </svg>
+  </a>
+</li></ul></div>
+
+    </div>
+    <script src="https://unpkg.com/mermaid@8.9.3/dist/mermaid.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "default",
+    });
+    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
+  });
+</script>
+
+</footer></body>
+
+</html>
