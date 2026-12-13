@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.1.1">Jekyll</generator><link href="https://y.tsutsumi.io/feed/index.xml" rel="self" type="application/atom+xml" /><link href="https://y.tsutsumi.io/" rel="alternate" type="text/html" /><updated>2026-12-12T12:39:02+00:00</updated><id>https://y.tsutsumi.io/feed/index.xml</id><title type="html">Yusuke Tsutsumi</title><subtitle>My blog on software, productivity, and obsessively optimizing. I work at Google, ex-Zillow. Thoughts my own.</subtitle><entry><title type="html">Software Engineering with Agents</title><link href="https://y.tsutsumi.io/software-engineering-with-agents/" rel="alternate" type="text/html" title="Software Engineering with Agents" /><published>2026-12-07T07:00:00+00:00</published><updated>2026-12-07T07:00:00+00:00</updated><id>https://y.tsutsumi.io/software-engineering-with-agents</id><content type="html" xml:base="https://y.tsutsumi.io/software-engineering-with-agents/"><![CDATA[<p>Software engineering has changed significantly in 2026. For many, code reviews are flooding our queue, and agents write most, if not all, of the code. In many cases, agents also find valuable insights in how to improve latency, improve features, and iteratively improve (hillclimb) on any goal that can be articulated with a discrete, non-boolean metric.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.1.1">Jekyll</generator><link href="https://y.tsutsumi.io/feed/index.xml" rel="self" type="application/atom+xml" /><link href="https://y.tsutsumi.io/" rel="alternate" type="text/html" /><updated>2026-12-13T10:28:54+00:00</updated><id>https://y.tsutsumi.io/feed/index.xml</id><title type="html">Yusuke Tsutsumi</title><subtitle>My blog on software, productivity, and obsessively optimizing. I work at Google, ex-Zillow. Thoughts my own.</subtitle><entry><title type="html">Software Engineering with Agents</title><link href="https://y.tsutsumi.io/software-engineering-with-agents/" rel="alternate" type="text/html" title="Software Engineering with Agents" /><published>2026-12-07T07:00:00+00:00</published><updated>2026-12-07T07:00:00+00:00</updated><id>https://y.tsutsumi.io/software-engineering-with-agents</id><content type="html" xml:base="https://y.tsutsumi.io/software-engineering-with-agents/"><![CDATA[<p>Software engineering has changed significantly in 2026. For many, code reviews are flooding our queue, and agents write most, if not all, of the code. In many cases, agents also find valuable insights in how to improve latency, improve features, and iteratively improve (hillclimb) on any goal that can be articulated with a discrete, non-boolean metric.</p>
 
 <p>So in this environment, how does an individual provide value? How do we work and find meaning when we’re so abstracted from code: the medium that we worked with for our whole careers?</p>
 
@@ -20,7 +20,7 @@
 
 <p>It’s an inevitability that agents will outpace our ability to search, analyze, and discover issues. And, moral or human issues notwithstanding, organizations will want to harness them. Therefore, building the skillset to actually enable these agents is an extremely valuable, if not critical skill, to an organization. We must become loop engineers.</p>
 
-<p>So what does it mean to become a loop engineer? I view it mostly as doing whatever is necessary to ensure agents can successfully hillclimb, and ensure what they produce is of high quality.</p>
+<p>So what does it mean to become an agent engineer? I view it mostly as doing whatever is needed to ensure agents produce high quality output, as well as review.</p>
 
 <p>In practice, this looks like building our knowledge into agentic development:</p>
 
@@ -32,7 +32,7 @@
 
 <p>Armed with these tools, we can use autoresearch or one-shot prompts to have agents produce solutions to problems quickly. The human reviews that best practices were followed, finds gaps, and improves the development environment so agents make fewer mistakes.</p>
 
-<pre><code class="language-mermaid">flowchart LR
+<pre><code class="language-mermaid">flowchart TD
     A["Human defines goal &amp; environment"] --&gt; B["Agent runs autoresearch / one-shot prompts"]
     B --&gt; C["Guardrails &amp; review agents check output"]
     C --&gt; D["Human reviews gaps automation missed"]

@@ -99,7 +99,7 @@
 
 <p>It’s an inevitability that agents will outpace our ability to search, analyze, and discover issues. And, moral or human issues notwithstanding, organizations will want to harness them. Therefore, building the skillset to actually enable these agents is an extremely valuable, if not critical skill, to an organization. We must become loop engineers.</p>
 
-<p>So what does it mean to become a loop engineer? I view it mostly as doing whatever is necessary to ensure agents can successfully hillclimb, and ensure what they produce is of high quality.</p>
+<p>So what does it mean to become an agent engineer? I view it mostly as doing whatever is needed to ensure agents produce high quality output, as well as review.</p>
 
 <p>In practice, this looks like building our knowledge into agentic development:</p>
 
@@ -111,7 +111,7 @@
 
 <p>Armed with these tools, we can use autoresearch or one-shot prompts to have agents produce solutions to problems quickly. The human reviews that best practices were followed, finds gaps, and improves the development environment so agents make fewer mistakes.</p>
 
-<pre><code class="language-mermaid">flowchart LR
+<pre><code class="language-mermaid">flowchart TD
     A["Human defines goal &amp; environment"] --&gt; B["Agent runs autoresearch / one-shot prompts"]
     B --&gt; C["Guardrails &amp; review agents check output"]
     C --&gt; D["Human reviews gaps automation missed"]
