@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Evals are everything now | Yusuke Tsutsumi</title>
+<meta name="generator" content="Jekyll v4.1.1" />
+<meta property="og:title" content="Evals are everything now" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="The software engineering landscape has changed significantly this year. I have tried to snapshot my approach to software engineering, month over month, but things keep changing." />
+<meta property="og:description" content="The software engineering landscape has changed significantly this year. I have tried to snapshot my approach to software engineering, month over month, but things keep changing." />
+<link rel="canonical" href="https://y.tsutsumi.io/evals-are-everything-now/" />
+<meta property="og:url" content="https://y.tsutsumi.io/evals-are-everything-now/" />
+<meta property="og:site_name" content="Yusuke Tsutsumi" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-28T07:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Evals are everything now" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-28T07:00:00+00:00","datePublished":"2026-12-28T07:00:00+00:00","description":"The software engineering landscape has changed significantly this year. I have tried to snapshot my approach to software engineering, month over month, but things keep changing.","headline":"Evals are everything now","mainEntityOfPage":{"@type":"WebPage","@id":"https://y.tsutsumi.io/evals-are-everything-now/"},"url":"https://y.tsutsumi.io/evals-are-everything-now/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="https://y.tsutsumi.io/feed/index.xml" title="Yusuke Tsutsumi" /><script async src="https://www.googletagmanager.com/gtag/js?id=G-325KP61WS9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+
+  gtag('config', 'G-325KP61WS9');
+</script>
+</head><body class="layout--post"><header class="site-header">
+
+    <div class="wrapper"><a class="site-title" rel="author" href="/">Yusuke Tsutsumi</a><nav class="site-nav">
+            <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+            <label for="nav-trigger">
+                <span class="menu-icon">
+                    <svg viewBox="0 0 18 15" width="18px" height="15px">
+                        <path
+                            d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z" />
+                    </svg>
+                </span>
+            </label>
+
+            <div class="trigger">
+                <a class="page-link" href="/tag/coding/">Coding Posts</a>
+                <a class="page-link"
+                    href="https://nbviewer.jupyter.org/github/toumorokoshi/notebooks/tree/master/">Notebooks</a><a class="page-link" href="/resources/">Resources</a><a class="page-link" href="/about/">About Yusuke Tsutsumi</a></div>
+        </nav></div>
+    <style>
+        .gse-control-cse td {
+            border: 0;
+        }
+
+        td.gsc-input {
+            border: 0;
+        }
+
+        td.gsc-search-button {
+            border: 0;
+        }
+
+        table.gsc-input {
+            margin-bottom: 0;
+        }
+    </style>
+</header><main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        
+
+<div class="post-layout has-toc">
+<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+    <header class="post-header">
+        <h1 class="post-title p-name" itemprop="name headline">Evals are everything now</h1>
+        <p class="post-meta"><time class="dt-published" datetime="2026-12-28T07:00:00+00:00" itemprop="datePublished">
+                Dec 28, 2026
+            </time></p>
+    </header>
+
+    <div class="post-content e-content" itemprop="articleBody">
+        <p>The software engineering landscape has changed significantly this year. I have tried to snapshot my approach to software engineering, month over month, but things keep changing.</p>
+
+<p>At the end of 2026, we’re at the point where agents can code whole <a href="https://www.anthropic.com/research/building-c-compiler">compilers</a>, <a href="https://openai.com/index/next-generation-game-development/">video games</a>, and <a href="https://antigravity.google/blog/google-antigravity-built-an-os/">operating systems</a>. The prompts provided can, at least at the beginning, start with so little information that it’s hard to tell how much the human has actually contributed at all to the design.</p>
+
+<p>So again the question ends up: what can we contribute as humans?</p>
+
+<p>I’m landing on this idea: our main contribution is curating the <em>evals</em>.</p>
+                <h2 id="what-is-an-eval">   What is an eval? <a href="#what-is-an-eval">#</a>   </h2>
+                    
+
+<p>In short, “evals” are another term for the tests - the measure that the system under test serves its purpose. Although I think tests could be used here, I think the term “eval”, rooted in the machine learning world to figure out the performance of a model on a non-boolean scale, is actually more apt terminology: we are regularly evaluating non-boolean success criteria, where, for example, an agent skill that has 3 fewer bugs is still considered something worth shipping despite its inability to completely rule out a given failure mode.</p>
+
+<p>I think evals <em>can</em> include hard tests, and fail if those hard, boolean tests fail. But eval encapsulates both.</p>
+
+<p>Some examples of evals are:</p>
+
+<ul>
+  <li>Agent evals, looking at a prompt and examining both the given output and execution trajectory (e.g., <a href="https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview">GitHub Copilot Evals</a> or <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic’s guide to agent evals</a>).</li>
+  <li>PR review evals, checking diffs for subtle correctness or reliability issues like nested retry logic that can cause contention or duplicated retries (e.g., <a href="https://cursor.com/bugbot">Cursor Bugbot</a>, <a href="https://greptile.com">Greptile</a>, or <a href="https://www.coderabbit.ai">CodeRabbit</a>).</li>
+  <li>End-to-end integration testing for web applications, verifying real browser flows and UI behavior (e.g., <a href="https://playwright.dev/">Playwright</a>).</li>
+  <li>Security analysis tooling (<a href="https://snyk.io/">Snyk</a>, <a href="https://www.sonarsource.com/products/sonarqube/">SonarQube</a>, <a href="https://github.com/features/security/code">GitHub Code Security</a>) to identify areas where credentials could leak, encryption is not being used properly, or vulnerable dependencies are introduced.</li>
+  <li>Storage, latency, or other measurements of cost or resource utilization.</li>
+</ul>
+                <h2 id="why-should-we-focus-on-evals">   Why should we focus on evals? <a href="#why-should-we-focus-on-evals">#</a>   </h2>
+                    
+
+<p>Agents are capable of accomplishing an amazing amount, all by themselves: they can create code, have other agents review code, come up with novel designs, perform from-scratch rewrites. Realistically, the only way to harness all of this capability is to abstract the problem up to a point where the agent can use any of those capabilities.</p>
+
+<p>An agent can’t do that if you constrain it based on using specific frameworks, design patterns, or code organization (although there are scenarios, especially interop with existing codebases, where it makes sense to do so). Therefore, you need to look at what is <em>actually required</em> to achieve the end product.</p>
+
+<p>Since the main invariant is the actual value you want to derive from the software, defining that, and having a way to evaluate it, creates the true bounding box that agents can work within.</p>
+
+<p>If the evals are well defined, then agents can optimize themselves in autoresearch loop, or explore new architecures that might be more optimal or efficient.</p>
+                <h2 id="what-does-curating-evals-mean">   What does “curating” evals mean? <a href="#what-does-curating-evals-mean">#</a>   </h2>
+                    
+
+<p>I was very intentional in my choice of this terminology.</p>
+
+<ul>
+  <li>Curation doesn’t imply building or writing the code. It’s quite possible for the agent to write the evals themselves, but just have a human review, similar to code.</li>
+  <li>Curation does mean the human owns the evaluation - they need to agree that the criteria comprehensively cover the functionality that the user intended the system to deliver.</li>
+</ul>
+
+<p>So curating evals really means, mechanically:</p>
+
+<ol>
+  <li>A human is involved in the creation of evaluations.</li>
+  <li>Humans audit any changes to the evals to ensure correctness (or use agents to help flag subjective or ambiguous areas for human review).</li>
+  <li>Humans, at least periodically, should evaluate the results of those evals to understand how well their software or system is performing, as well as adjust evals if they no longer match the intended behavior.</li>
+  <li>When humans have feedback or want to adjust an application, they should write some new eval or test to clarify the success criteria. They can choose between agent evals, static analysis tools, or end-to-end tests—anything that can generally pass/fail, or ideally provide non-boolean feedback.</li>
+</ol>
+                <h2 id="should-we-only-work-on-evals">   Should we only work on evals? <a href="#should-we-only-work-on-evals">#</a>   </h2>
+                    
+
+<p>So with what I wrote above - are evals the only thing that matters? It’s a good question.</p>
+
+<p>Even today, I still run into multiple mistakes or issues that I need to dive into and fix, even with frontier models like GPT, Claude Opus, or Gemini. Things like:</p>
+
+<ul>
+  <li>Creation of a non-standard library which will result in more bifurcation of metrics across our different model eval frameworks. This needs steering and updating of AGENTS.md for guidance.</li>
+  <li>Agents getting stuck with autoresearch, plateauing at a certain percentage. This requires me to look at the problem and suggest some changes including updating evals.</li>
+  <li>Using data analysis systems like BigQuery when a metric storage system would do better.</li>
+</ul>
+
+<p>These are often high-level systems requirements, or require some additional context that the agent didn’t happen to look at. I have a feeling eventually LLMs will be good enough to just go find these and no longer require any guidance here at all, but for the time being, a TL-like role that provides that architectural guidance is valuable.</p>
+
+<p>So personally: I don’t think we should <em>just</em> work on evals. Or rather, the current gaps in agents, or in the choices they make, makes me think we still need to play a role in select high-level architecture and design decisions.</p>
+
+<p>However in terms of priority, evals <em>first</em>, as a somewhat durable manifestation of system requirements, feels like a priority 0.</p>
+    </div>
+
+    
+    <script type="module" src="https://esm.sh/gh/loueed/bsky@v1.0.0/comments"></script>
+    <bsky-comments post=""></bsky-comments>
+    
+
+    <a class="u-url" href="/evals-are-everything-now/" hidden></a>
+</article>
+
+
+<aside class="post-sidebar" aria-label="Table of contents">
+    <div class="post-sidebar-sticky">
+        <div class="post-toc-title">On this page</div>
+        <nav class="post-toc" aria-label="Table of Contents">
+            <ul class="post-toc-list"><li class="post-toc-item post-toc-level-2"><a href="#what-is-an-eval" class="post-toc-link">What is an eval?</a></li><li class="post-toc-item post-toc-level-2"><a href="#why-should-we-focus-on-evals" class="post-toc-link">Why should we focus on evals?</a></li><li class="post-toc-item post-toc-level-2"><a href="#what-does-curating-evals-mean" class="post-toc-link">What does “curating” evals mean?</a></li><li class="post-toc-item post-toc-level-2"><a href="#should-we-only-work-on-evals" class="post-toc-link">Should we only work on evals?</a></li></ul>
+        </nav>
+    </div>
+</aside>
+
+</div>
+
+
+<script src="/assets/js/post-toc.js"></script>
+
+      </div>
+    </main><footer class="site-footer h-card">
+    <data class="u-url" href="/%20/"></data>
+
+    <div class="wrapper">
+
+        <div class="footer-col-wrapper">
+            <script async src="https://cse.google.com/cse.js?cx=014358564571565173111:hnnbq4j54cy"></script>
+            <div class="gcse-search"></div>
+        </div>
+        <div class="footer-col-wrapper">
+            <div class="footer-col">
+                <p class="feed-subscribe">
+                    <a href="/feed/index.xml">
+                        <svg class="svg-icon orange">
+                            <use xlink:href="/assets/minima-social-icons.svg#rss"></use>
+                        </svg><span>Subscribe</span>
+                    </a>
+                </p>
+            </div>
+            <div class="footer-col">
+                <p>My blog on software, productivity, and obsessively optimizing. I work at Google, ex-Zillow. Thoughts my own.</p>
+            </div>
+        </div>
+
+        <div class="social-links"><ul class="social-media-list"><li>
+  <a rel="me" href="https://bsky.app/profile/y.tsutsumi.io" target="_blank"
+    title="bluesky">
+    <svg class="svg-icon grey">
+      <use xlink:href="/assets/minima-social-icons.svg#bluesky"></use>
+    </svg>
+  </a>
+</li><li>
+  <a rel="me" href="https://github.com/toumorokoshi" target="_blank"
+    title="github">
+    <svg class="svg-icon grey">
+      <use xlink:href="/assets/minima-social-icons.svg#github"></use>
+    </svg>
+  </a>
+</li><li>
+  <a rel="me" href="https://www.linkedin.com/in/yusuke-tsutsumi" target="_blank"
+    title="linkedin">
+    <svg class="svg-icon grey">
+      <use xlink:href="/assets/minima-social-icons.svg#linkedin"></use>
+    </svg>
+  </a>
+</li></ul></div>
+
+    </div>
+    <script src="https://unpkg.com/mermaid@8.9.3/dist/mermaid.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "default",
+    });
+    window.mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
+  });
+</script>
+
+</footer></body>
+
+</html>

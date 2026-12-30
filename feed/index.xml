@@ -1,4 +1,72 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.1.1">Jekyll</generator><link href="https://y.tsutsumi.io/feed/index.xml" rel="self" type="application/atom+xml" /><link href="https://y.tsutsumi.io/" rel="alternate" type="text/html" /><updated>2026-12-29T05:06:04+00:00</updated><id>https://y.tsutsumi.io/feed/index.xml</id><title type="html">Yusuke Tsutsumi</title><subtitle>My blog on software, productivity, and obsessively optimizing. I work at Google, ex-Zillow. Thoughts my own.</subtitle><entry><title type="html">Software Engineering with Agents</title><link href="https://y.tsutsumi.io/software-engineering-with-agents/" rel="alternate" type="text/html" title="Software Engineering with Agents" /><published>2026-12-07T07:00:00+00:00</published><updated>2026-12-07T07:00:00+00:00</updated><id>https://y.tsutsumi.io/software-engineering-with-agents</id><content type="html" xml:base="https://y.tsutsumi.io/software-engineering-with-agents/"><![CDATA[<p>Software engineering has changed significantly in 2026. For many, code reviews are flooding our queue, and agents write most, if not all, of the code. In many cases, agents also find valuable insights in how to improve latency, improve features, and iteratively improve (hillclimb) on any goal that can be articulated with a discrete, non-boolean metric.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.1.1">Jekyll</generator><link href="https://y.tsutsumi.io/feed/index.xml" rel="self" type="application/atom+xml" /><link href="https://y.tsutsumi.io/" rel="alternate" type="text/html" /><updated>2026-12-30T03:56:00+00:00</updated><id>https://y.tsutsumi.io/feed/index.xml</id><title type="html">Yusuke Tsutsumi</title><subtitle>My blog on software, productivity, and obsessively optimizing. I work at Google, ex-Zillow. Thoughts my own.</subtitle><entry><title type="html">Evals are everything now</title><link href="https://y.tsutsumi.io/evals-are-everything-now/" rel="alternate" type="text/html" title="Evals are everything now" /><published>2026-12-28T07:00:00+00:00</published><updated>2026-12-28T07:00:00+00:00</updated><id>https://y.tsutsumi.io/evals-are-everything-now</id><content type="html" xml:base="https://y.tsutsumi.io/evals-are-everything-now/"><![CDATA[<p>The software engineering landscape has changed significantly this year. I have tried to snapshot my approach to software engineering, month over month, but things keep changing.</p>
+
+<p>At the end of 2026, we’re at the point where agents can code whole <a href="https://www.anthropic.com/research/building-c-compiler">compilers</a>, <a href="https://openai.com/index/next-generation-game-development/">video games</a>, and <a href="https://antigravity.google/blog/google-antigravity-built-an-os/">operating systems</a>. The prompts provided can, at least at the beginning, start with so little information that it’s hard to tell how much the human has actually contributed at all to the design.</p>
+
+<p>So again the question ends up: what can we contribute as humans?</p>
+
+<p>I’m landing on this idea: our main contribution is curating the <em>evals</em>.</p>
+
+<h2 id="what-is-an-eval">What is an eval?</h2>
+
+<p>In short, “evals” are another term for the tests - the measure that the system under test serves its purpose. Although I think tests could be used here, I think the term “eval”, rooted in the machine learning world to figure out the performance of a model on a non-boolean scale, is actually more apt terminology: we are regularly evaluating non-boolean success criteria, where, for example, an agent skill that has 3 fewer bugs is still considered something worth shipping despite its inability to completely rule out a given failure mode.</p>
+
+<p>I think evals <em>can</em> include hard tests, and fail if those hard, boolean tests fail. But eval encapsulates both.</p>
+
+<p>Some examples of evals are:</p>
+
+<ul>
+  <li>Agent evals, looking at a prompt and examining both the given output and execution trajectory (e.g., <a href="https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview">GitHub Copilot Evals</a> or <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic’s guide to agent evals</a>).</li>
+  <li>PR review evals, checking diffs for subtle correctness or reliability issues like nested retry logic that can cause contention or duplicated retries (e.g., <a href="https://cursor.com/bugbot">Cursor Bugbot</a>, <a href="https://greptile.com">Greptile</a>, or <a href="https://www.coderabbit.ai">CodeRabbit</a>).</li>
+  <li>End-to-end integration testing for web applications, verifying real browser flows and UI behavior (e.g., <a href="https://playwright.dev/">Playwright</a>).</li>
+  <li>Security analysis tooling (<a href="https://snyk.io/">Snyk</a>, <a href="https://www.sonarsource.com/products/sonarqube/">SonarQube</a>, <a href="https://github.com/features/security/code">GitHub Code Security</a>) to identify areas where credentials could leak, encryption is not being used properly, or vulnerable dependencies are introduced.</li>
+  <li>Storage, latency, or other measurements of cost or resource utilization.</li>
+</ul>
+
+<h2 id="why-should-we-focus-on-evals">Why should we focus on evals?</h2>
+
+<p>Agents are capable of accomplishing an amazing amount, all by themselves: they can create code, have other agents review code, come up with novel designs, perform from-scratch rewrites. Realistically, the only way to harness all of this capability is to abstract the problem up to a point where the agent can use any of those capabilities.</p>
+
+<p>An agent can’t do that if you constrain it based on using specific frameworks, design patterns, or code organization (although there are scenarios, especially interop with existing codebases, where it makes sense to do so). Therefore, you need to look at what is <em>actually required</em> to achieve the end product.</p>
+
+<p>Since the main invariant is the actual value you want to derive from the software, defining that, and having a way to evaluate it, creates the true bounding box that agents can work within.</p>
+
+<p>If the evals are well defined, then agents can optimize themselves in autoresearch loop, or explore new architecures that might be more optimal or efficient.</p>
+
+<h2 id="what-does-curating-evals-mean">What does “curating” evals mean?</h2>
+
+<p>I was very intentional in my choice of this terminology.</p>
+
+<ul>
+  <li>Curation doesn’t imply building or writing the code. It’s quite possible for the agent to write the evals themselves, but just have a human review, similar to code.</li>
+  <li>Curation does mean the human owns the evaluation - they need to agree that the criteria comprehensively cover the functionality that the user intended the system to deliver.</li>
+</ul>
+
+<p>So curating evals really means, mechanically:</p>
+
+<ol>
+  <li>A human is involved in the creation of evaluations.</li>
+  <li>Humans audit any changes to the evals to ensure correctness (or use agents to help flag subjective or ambiguous areas for human review).</li>
+  <li>Humans, at least periodically, should evaluate the results of those evals to understand how well their software or system is performing, as well as adjust evals if they no longer match the intended behavior.</li>
+  <li>When humans have feedback or want to adjust an application, they should write some new eval or test to clarify the success criteria. They can choose between agent evals, static analysis tools, or end-to-end tests—anything that can generally pass/fail, or ideally provide non-boolean feedback.</li>
+</ol>
+
+<h2 id="should-we-only-work-on-evals">Should we only work on evals?</h2>
+
+<p>So with what I wrote above - are evals the only thing that matters? It’s a good question.</p>
+
+<p>Even today, I still run into multiple mistakes or issues that I need to dive into and fix, even with frontier models like GPT, Claude Opus, or Gemini. Things like:</p>
+
+<ul>
+  <li>Creation of a non-standard library which will result in more bifurcation of metrics across our different model eval frameworks. This needs steering and updating of AGENTS.md for guidance.</li>
+  <li>Agents getting stuck with autoresearch, plateauing at a certain percentage. This requires me to look at the problem and suggest some changes including updating evals.</li>
+  <li>Using data analysis systems like BigQuery when a metric storage system would do better.</li>
+</ul>
+
+<p>These are often high-level systems requirements, or require some additional context that the agent didn’t happen to look at. I have a feeling eventually LLMs will be good enough to just go find these and no longer require any guidance here at all, but for the time being, a TL-like role that provides that architectural guidance is valuable.</p>
+
+<p>So personally: I don’t think we should <em>just</em> work on evals. Or rather, the current gaps in agents, or in the choices they make, makes me think we still need to play a role in select high-level architecture and design decisions.</p>
+
+<p>However in terms of priority, evals <em>first</em>, as a somewhat durable manifestation of system requirements, feels like a priority 0.</p>]]></content><author><name></name></author><category term="coding" /><summary type="html"><![CDATA[The software engineering landscape has changed significantly this year. I have tried to snapshot my approach to software engineering, month over month, but things keep changing.]]></summary></entry><entry><title type="html">Software Engineering with Agents</title><link href="https://y.tsutsumi.io/software-engineering-with-agents/" rel="alternate" type="text/html" title="Software Engineering with Agents" /><published>2026-12-07T07:00:00+00:00</published><updated>2026-12-07T07:00:00+00:00</updated><id>https://y.tsutsumi.io/software-engineering-with-agents</id><content type="html" xml:base="https://y.tsutsumi.io/software-engineering-with-agents/"><![CDATA[<p>Software engineering has changed significantly in 2026. For many, code reviews are flooding our queue, and agents write most, if not all, of the code. In many cases, agents also find valuable insights in how to improve latency, improve features, and iteratively improve (hillclimb) on any goal that can be articulated with a discrete, non-boolean metric.</p>
 
 <p>So in this environment, how does an individual provide value? How do we work and find meaning when we’re so abstracted from code: the medium that we worked with for our whole careers?</p>
 
@@ -921,82 +989,4 @@ including the full path, including the api name, which in turn would also includ
       <li>this also solves a separate problem, where an API may have resources tightly coupled to a separate path.</li>
     </ol>
   </li>
-</ol>]]></content><author><name></name></author><category term="coding" /><summary type="html"><![CDATA[Problem]]></summary></entry><entry><title type="html">Thoughts on allow_missing in AEPs</title><link href="https://y.tsutsumi.io/aep-allow-missing/" rel="alternate" type="text/html" title="Thoughts on allow_missing in AEPs" /><published>2026-06-29T07:00:00+00:00</published><updated>2026-06-29T07:00:00+00:00</updated><id>https://y.tsutsumi.io/aep-allow-missing</id><content type="html" xml:base="https://y.tsutsumi.io/aep-allow-missing/"><![CDATA[<p>The main concern I have with <code class="language-plaintext highlighter-rouge">allow_missing</code> is duplication. Does it overlap with some existing api, such as the new apply method?</p>
-
-<p>I could imagine there’s some differences:</p>
-
-<ul>
-  <li>If a field is missing, an apply could reject the request, while update with allow_missing would silently accept it with some default.</li>
-</ul>
-
-<p>Today, apply with fields missing does not actually state that the request should be rejected. Instead, it states:</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Note that PUT requests with fields missing in the resource may result in overwriting values in the resource with existing values. For that reason, AEP-compliant APIs generally use the PATCH HTTP verb.
-</code></pre></div></div>
-
-<p>So the behavior is actually one of:</p>
-
-<ul>
-  <li>use the default values for those fields.</li>
-  <li>do not modify the existing one.</li>
-</ul>
-
-<p>But does not clarify which is expected. This should be fixed regardless.</p>
-
-<p>If the choice is to leave unset values unmodified, that it is identical to the behavior of update with <code class="language-plaintext highlighter-rouge">allow_missing</code>.</p>
-
-<p>If default values are chosen, then in proto, that would be nearly identical to an update with a full field mask set (a wildcard <code class="language-plaintext highlighter-rouge">*</code>).</p>
-
-<p>But thinking a bit about that second user journey, generally the idea that one would like to <em>reset</em> a resource back to it’s default values is somewhat non-sensical:</p>
-
-<ul>
-  <li>If one would like to update a resource back to it’s default, set it explicitly in your update.</li>
-  <li>If you would like to leave the value alone, leave it unset.</li>
-</ul>
-
-<p>This is a relatively easy thing to accomplish in OAS: one can examine the fields in a resource, see if they are unset, and then in turn only modify the ones that are set.</p>
-
-<p>For protobuf, this is a bit more difficult because of the fact that non-optional fields are set to their default values. However, even there I think there’s a solution: effectively make every protobuf field explicitly optional, at which point it behaves just like json.</p>
-
-<p>In the above case, one can just set the fields they would like to modify, or are aware of. Combined with a field mask, this would determine wet</p>
-
-<h2 id="user-journeys">User journeys</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th>What you’re trying to do with a field</th>
-      <th>how to accomplish it in protobuf</th>
-      <th>how to do it in REST</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Set a field to empty</td>
-      <td>include it in the field mask, set field as null</td>
-      <td>set value as none</td>
-    </tr>
-    <tr>
-      <td>Don’t modify a field</td>
-      <td>don’t include the field in the field mask, set field as null</td>
-      <td>don’t include value in json payload</td>
-    </tr>
-    <tr>
-      <td>Set a field to a specific value</td>
-      <td>include the field in the field mask, set field with desired value</td>
-      <td>include value in json payload</td>
-    </tr>
-  </tbody>
-</table>
-
-<h2 id="conclusions">Conclusions</h2>
-
-<p>Ultimately, <code class="language-plaintext highlighter-rouge">allow_missing</code> and update, due to it’s inclusion of field masks, are a more flexible version of the apply method. Generally clients should just use that method across the board.</p>
-
-<p>In addition, the following guidance should probably be added:</p>
-
-<ul>
-  <li>update protobuf guidance that all fields should be optional.</li>
-  <li>the apply field should clarify whether it will use default values if a field is missing, or leave the field unmodified.</li>
-  <li>the apply field should clarify that a request with required fields missing will reject the response.</li>
-</ul>]]></content><author><name></name></author><category term="coding" /><summary type="html"><![CDATA[The main concern I have with allow_missing is duplication. Does it overlap with some existing api, such as the new apply method?]]></summary></entry></feed>
+</ol>]]></content><author><name></name></author><category term="coding" /><summary type="html"><![CDATA[Problem]]></summary></entry></feed>
