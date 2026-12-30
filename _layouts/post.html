@@ -37,9 +37,10 @@ layout: default
         {% include anchor_headings.html html=content anchorBody="#" %}
     </div>
 
-    {% if page.bsky_post_url %}
+    {% assign bsky_post_url = page.bsky_post_url | strip %}
+    {% if page.bsky_post_url and bsky_post_url != "" %}
     <script type="module" src="https://esm.sh/gh/loueed/bsky@v1.0.0/comments"></script>
-    <bsky-comments post="{{ page.bsky_post_url }}"></bsky-comments>
+    <bsky-comments post="{{ bsky_post_url }}"></bsky-comments>
     {% endif %}
 
     <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
