@@ -89,13 +89,13 @@
 
 <p>In short, “evals” are another term for the tests - the measure that the system under test serves its purpose. Although I think tests could be used here, I think the term “eval”, rooted in the machine learning world to figure out the performance of a model on a non-boolean scale, is actually more apt terminology: we are regularly evaluating non-boolean success criteria, where, for example, an agent skill that has 3 fewer bugs is still considered something worth shipping despite its inability to completely rule out a given failure mode.</p>
 
-<p>I think evals <em>can</em> include hard tests, and fail if those hard, boolean tests fail. But eval encapsulates both.</p>
+<p>I think evals <em>can</em> include hard tests. But eval encapsulates both.</p>
 
 <p>Some examples of evals are:</p>
 
 <ul>
   <li>Agent evals, looking at a prompt and examining both the given output and execution trajectory (e.g., <a href="https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview">GitHub Copilot Evals</a> or <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic’s guide to agent evals</a>).</li>
-  <li>PR review evals, checking diffs for subtle correctness or reliability issues like nested retry logic that can cause contention or duplicated retries (e.g., <a href="https://cursor.com/bugbot">Cursor Bugbot</a>, <a href="https://greptile.com">Greptile</a>, or <a href="https://www.coderabbit.ai">CodeRabbit</a>).</li>
+  <li>PR review evals, checking diffs for subtle correctness or reliability issues like nested retry logic that can cause contention (e.g., <a href="https://cursor.com/bugbot">Cursor Bugbot</a>, <a href="https://greptile.com">Greptile</a>, or <a href="https://www.coderabbit.ai">CodeRabbit</a>).</li>
   <li>End-to-end integration testing for web applications, verifying real browser flows and UI behavior (e.g., <a href="https://playwright.dev/">Playwright</a>).</li>
   <li>Security analysis tooling (<a href="https://snyk.io/">Snyk</a>, <a href="https://www.sonarsource.com/products/sonarqube/">SonarQube</a>, <a href="https://github.com/features/security/code">GitHub Code Security</a>) to identify areas where credentials could leak, encryption is not being used properly, or vulnerable dependencies are introduced.</li>
   <li>Storage, latency, or other measurements of cost or resource utilization.</li>
@@ -103,13 +103,13 @@
                 <h2 id="why-should-we-focus-on-evals">   Why should we focus on evals? <a href="#why-should-we-focus-on-evals">#</a>   </h2>
                     
 
-<p>Agents are capable of accomplishing an amazing amount, all by themselves: they can create code, have other agents review code, come up with novel designs, perform from-scratch rewrites. Realistically, the only way to harness all of this capability is to abstract the problem up to a point where the agent can use any of those capabilities.</p>
+<p>Agents are capable of accomplishing an amazing amount, all by themselves: they can create code, have other agents review code, come up with novel designs, perform from-scratch rewrites. Realistically, the only way to harness all of this capability is to abstract the problem up to a point where the agent has that freedom at it’s disposal.</p>
 
 <p>An agent can’t do that if you constrain it based on using specific frameworks, design patterns, or code organization (although there are scenarios, especially interop with existing codebases, where it makes sense to do so). Therefore, you need to look at what is <em>actually required</em> to achieve the end product.</p>
 
 <p>Since the main invariant is the actual value you want to derive from the software, defining that, and having a way to evaluate it, creates the true bounding box that agents can work within.</p>
 
-<p>If the evals are well defined, then agents can optimize themselves in autoresearch loop, or explore new architecures that might be more optimal or efficient.</p>
+<p>If the evals are well defined, then agents can optimize themselves in an autoresearch loop, or explore new architecures that will help it find a better global optimum.</p>
                 <h2 id="what-does-curating-evals-mean">   What does “curating” evals mean? <a href="#what-does-curating-evals-mean">#</a>   </h2>
                     
 
@@ -137,15 +137,13 @@
 
 <ul>
   <li>Creation of a non-standard library which will result in more bifurcation of metrics across our different model eval frameworks. This needs steering and updating of AGENTS.md for guidance.</li>
-  <li>Agents getting stuck with autoresearch, plateauing at a certain percentage. This requires me to look at the problem and suggest some changes including updating evals.</li>
+  <li>Agents getting stuck with autoresearch, plateauing at a certain percentage. This requires me to look at the problem and suggest some changes to their approach, or a new system or library they have not looked at.</li>
   <li>Using data analysis systems like BigQuery when a metric storage system would do better.</li>
 </ul>
 
-<p>These are often high-level systems requirements, or require some additional context that the agent didn’t happen to look at. I have a feeling eventually LLMs will be good enough to just go find these and no longer require any guidance here at all, but for the time being, a TL-like role that provides that architectural guidance is valuable.</p>
+<p>These are often high-level systems requirements, or need some additional context that the agent didn’t happen to look at. With the growth of the ability of LLMs, I think they will eventually good enough to just go find these and no longer require guidance. However, for the time being, a TL-like role that provides that architectural guidance is valuable.</p>
 
-<p>So personally: I don’t think we should <em>just</em> work on evals. Or rather, the current gaps in agents, or in the choices they make, makes me think we still need to play a role in select high-level architecture and design decisions.</p>
-
-<p>However in terms of priority, evals <em>first</em>, as a somewhat durable manifestation of system requirements, feels like a priority 0.</p>
+<p>But in terms of priority, evals <em>first</em>, as a somewhat durable manifestation of system requirements, feels like a priority 0.</p>
     </div>
 
     
