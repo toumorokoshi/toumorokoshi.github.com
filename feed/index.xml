@@ -1,4 +1,70 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.1.1">Jekyll</generator><link href="https://y.tsutsumi.io/feed/index.xml" rel="self" type="application/atom+xml" /><link href="https://y.tsutsumi.io/" rel="alternate" type="text/html" /><updated>2026-12-30T18:26:27+00:00</updated><id>https://y.tsutsumi.io/feed/index.xml</id><title type="html">Yusuke Tsutsumi</title><subtitle>My blog on software, productivity, and obsessively optimizing. I work at Google, ex-Zillow. Thoughts my own.</subtitle><entry><title type="html">Evals are everything now</title><link href="https://y.tsutsumi.io/evals-are-everything-now/" rel="alternate" type="text/html" title="Evals are everything now" /><published>2026-12-28T07:00:00+00:00</published><updated>2026-12-28T07:00:00+00:00</updated><id>https://y.tsutsumi.io/evals-are-everything-now</id><content type="html" xml:base="https://y.tsutsumi.io/evals-are-everything-now/"><![CDATA[<p>The software engineering landscape has changed significantly this year. I have tried to snapshot my approach to software engineering, month over month, but things keep changing.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.1.1">Jekyll</generator><link href="https://y.tsutsumi.io/feed/index.xml" rel="self" type="application/atom+xml" /><link href="https://y.tsutsumi.io/" rel="alternate" type="text/html" /><updated>2026-12-31T04:02:46+00:00</updated><id>https://y.tsutsumi.io/feed/index.xml</id><title type="html">Yusuke Tsutsumi</title><subtitle>My blog on software, productivity, and obsessively optimizing. I work at Google, ex-Zillow. Thoughts my own.</subtitle><entry><title type="html">Evals are everything now</title><link href="https://y.tsutsumi.io/evals-are-everything-now/" rel="alternate" type="text/html" title="Evals are everything now" /><published>2026-12-29T07:00:00+00:00</published><updated>2026-12-29T07:00:00+00:00</updated><id>https://y.tsutsumi.io/evals-are-everything-now</id><content type="html" xml:base="https://y.tsutsumi.io/evals-are-everything-now/"><![CDATA[<p>The software engineering landscape has changed significantly this year. I have tried to snapshot my approach to software engineering, month over month, but things keep changing.</p>
+
+<p>At the end of 2026, we’re at the point where agents can code whole <a href="https://www.anthropic.com/research/building-c-compiler">compilers</a>, <a href="https://openai.com/index/next-generation-game-development/">video games</a>, and <a href="https://antigravity.google/blog/google-antigravity-built-an-os/">operating systems</a>. The prompts provided can, at least at the beginning, start with so little information that it’s hard to tell how much the human has actually contributed at all to the design.</p>
+
+<p>So again the question ends up: what can we contribute as humans?</p>
+
+<p>I’m landing on this idea: our main contribution is curating the <em>evals</em>.</p>
+
+<h2 id="what-is-an-eval">What is an eval?</h2>
+
+<p>In short, “evals” are another term for the tests - the measure that the system under test serves its purpose. Although I think tests could be used here, I think the term “eval”, rooted in the machine learning world to figure out the performance of a model on a non-boolean scale, is actually more apt terminology: we are regularly evaluating non-boolean success criteria, where, for example, an agent skill that has 3 fewer bugs is still considered something worth shipping despite its inability to completely rule out a given failure mode.</p>
+
+<p>I think evals <em>can</em> include hard tests. But eval encapsulates both.</p>
+
+<p>Some examples of evals are:</p>
+
+<ul>
+  <li>Agent evals, looking at a prompt and examining both the given output and execution trajectory (e.g., <a href="https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview">GitHub Copilot Evals</a> or <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic’s guide to agent evals</a>).</li>
+  <li>PR review evals, checking diffs for subtle correctness or reliability issues like nested retry logic that can cause contention (e.g., <a href="https://cursor.com/bugbot">Cursor Bugbot</a>, <a href="https://greptile.com">Greptile</a>, or <a href="https://www.coderabbit.ai">CodeRabbit</a>).</li>
+  <li>End-to-end integration testing for web applications, verifying real browser flows and UI behavior (e.g., <a href="https://playwright.dev/">Playwright</a>).</li>
+  <li>Security analysis tooling (<a href="https://snyk.io/">Snyk</a>, <a href="https://www.sonarsource.com/products/sonarqube/">SonarQube</a>, <a href="https://github.com/features/security/code">GitHub Code Security</a>) to identify areas where credentials could leak, encryption is not being used properly, or vulnerable dependencies are introduced.</li>
+  <li>Storage, latency, or other measurements of cost or resource utilization.</li>
+</ul>
+
+<h2 id="why-should-we-focus-on-evals">Why should we focus on evals?</h2>
+
+<p>Agents are capable of accomplishing an amazing amount, all by themselves: they can create code, have other agents review code, come up with novel designs, perform from-scratch rewrites. Realistically, the only way to harness all of this capability is to abstract the problem up to a point where the agent has that freedom at it’s disposal.</p>
+
+<p>An agent can’t do that if you constrain it based on using specific frameworks, design patterns, or code organization (although there are scenarios, especially interop with existing codebases, where it makes sense to do so). Therefore, you need to look at what is <em>actually required</em> to achieve the end product.</p>
+
+<p>Since the main invariant is the actual value you want to derive from the software, defining that, and having a way to evaluate it, creates the true bounding box that agents can work within.</p>
+
+<p>If the evals are well defined, then agents can optimize themselves in an autoresearch loop, or explore new architecures that will help it find a better global optimum.</p>
+
+<h2 id="what-does-curating-evals-mean">What does “curating” evals mean?</h2>
+
+<p>I was very intentional in my choice of this terminology.</p>
+
+<ul>
+  <li>Curation doesn’t imply building or writing the code. It’s quite possible for the agent to write the evals themselves, but just have a human review, similar to code.</li>
+  <li>Curation does mean the human owns the evaluation - they need to agree that the criteria comprehensively cover the functionality that the user intended the system to deliver.</li>
+</ul>
+
+<p>So curating evals really means, mechanically:</p>
+
+<ol>
+  <li>A human is involved in the creation of evaluations.</li>
+  <li>Humans audit any changes to the evals to ensure correctness (or use agents to help flag subjective or ambiguous areas for human review).</li>
+  <li>Humans, at least periodically, should evaluate the results of those evals to understand how well their software or system is performing, as well as adjust evals if they no longer match the intended behavior.</li>
+  <li>When humans have feedback or want to adjust an application, they should write some new eval or test to clarify the success criteria. They can choose between agent evals, static analysis tools, or end-to-end tests—anything that can generally pass/fail, or ideally provide non-boolean feedback.</li>
+</ol>
+
+<h2 id="should-we-only-work-on-evals">Should we only work on evals?</h2>
+
+<p>So with what I wrote above - are evals the only thing that matters? It’s a good question.</p>
+
+<p>Even today, I still run into multiple mistakes or issues that I need to dive into and fix, even with frontier models like GPT, Claude Opus, or Gemini. Things like:</p>
+
+<ul>
+  <li>Creation of a non-standard library which will result in more bifurcation of metrics across our different model eval frameworks. This needs steering and updating of AGENTS.md for guidance.</li>
+  <li>Agents getting stuck with autoresearch, plateauing at a certain percentage. This requires me to look at the problem and suggest some changes to their approach, or a new system or library they have not looked at.</li>
+  <li>Using data analysis systems like BigQuery when a metric storage system would do better.</li>
+</ul>
+
+<p>These are often high-level systems requirements, or need some additional context that the agent didn’t happen to look at. With the growth of the ability of LLMs, I think they will eventually good enough to just go find these and no longer require guidance. However, for the time being, a TL-like role that provides that architectural guidance is valuable.</p>
+
+<p>But in terms of priority, evals <em>first</em>, as a somewhat durable manifestation of system requirements, feels like a priority 0.</p>]]></content><author><name></name></author><category term="coding" /><summary type="html"><![CDATA[The software engineering landscape has changed significantly this year. I have tried to snapshot my approach to software engineering, month over month, but things keep changing.]]></summary></entry><entry><title type="html">Evals are everything now</title><link href="https://y.tsutsumi.io/evals-are-everything-now/" rel="alternate" type="text/html" title="Evals are everything now" /><published>2026-12-29T07:00:00+00:00</published><updated>2026-12-29T07:00:00+00:00</updated><id>https://y.tsutsumi.io/evals-are-everything-now</id><content type="html" xml:base="https://y.tsutsumi.io/evals-are-everything-now/"><![CDATA[<p>The software engineering landscape has changed significantly this year. I have tried to snapshot my approach to software engineering, month over month, but things keep changing.</p>
 
 <p>At the end of 2026, we’re at the point where agents can code whole <a href="https://www.anthropic.com/research/building-c-compiler">compilers</a>, <a href="https://openai.com/index/next-generation-game-development/">video games</a>, and <a href="https://antigravity.google/blog/google-antigravity-built-an-os/">operating systems</a>. The prompts provided can, at least at the beginning, start with so little information that it’s hard to tell how much the human has actually contributed at all to the design.</p>
 
@@ -893,98 +959,4 @@ Sparse FP4 = 475,136,640,000 operations per second ~= 475.14 TFLOPS</p>
 
 <p><img src="../../assets/2026-07-13-playing-with-local-llms.png" alt="" /></p>
 
-<h2 id="references">References</h2>]]></content><author><name></name></author><category term="coding" /><summary type="html"><![CDATA[Like many, I’ve started to get really bullish on the future of local LLMs - the open models and weights are getting better every few weeks. Qualitatively, I think it’s still abundantly clear that local LLMs are not at par with the larger hosted models for my high-priority use cases like coding.]]></summary></entry><entry><title type="html">Thoughts on Subpaths in AEPs</title><link href="https://y.tsutsumi.io/aep-subpaths/" rel="alternate" type="text/html" title="Thoughts on Subpaths in AEPs" /><published>2026-07-06T07:00:00+00:00</published><updated>2026-07-06T07:00:00+00:00</updated><id>https://y.tsutsumi.io/aep-subpaths</id><content type="html" xml:base="https://y.tsutsumi.io/aep-subpaths/"><![CDATA[<h2 id="problem">Problem</h2>
-
-<p>The primary problem has to do with AEP-compliant APIs that have a subpath prefix. An example is something like:</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>api.example.com/users/v1
-</code></pre></div></div>
-
-<p>Here the resource path starts <em>after</em> a constant prefix in the API.</p>
-
-<p>The question is: should APIs with a path prefix like this be allowed? and if so, how should the clients and consumers handle this?</p>
-
-<h2 id="should-apis-with-path-prefixes-be-allowed">Should APIs with path prefixes be allowed?</h2>
-
-<p>Even today, having a path prefix is a very common attribute in APIs. Therefore, I don’t see much of an option here but to allow these.</p>
-
-<p>Examples include:</p>
-
-<ul>
-  <li>The Google APIs, which are always <a href="https://cloud.google.com/iam/docs/reference/rest/">wrapped with a version prefix</a>.</li>
-  <li>The Roblox Cloud APIs, prefixed with a <a href="https://create.roblox.com/docs/en-us/cloud/features/groups">version and cloud prefix</a>.</li>
-</ul>
-
-<p>To exclude these APIs from compliance because their existence of a prefix would significantly hamper the adoption of the AEPs.</p>
-
-<p>Therefore, I think the choice to include support for this is more of a practical choice than one taken for an ideal design.</p>
-
-<h2 id="problems-with-a-path-prefix">Problems with a path prefix</h2>
-
-<p>Introducing this pattern, however, comes with challenges. Enumerating the difficulties, those are:</p>
-
-<h3 id="a-path-prefix-breaks-the-collectionresource-pattern">A path prefix breaks the collection/resource pattern</h3>
-
-<p>The main issue with a prefix comes with the ability to semantically interpret the meaning of a path. The resource model in the AEP specific includes a pattern of collection, resource id elements. For example, take a book in a bookshelf:</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>/bookshelves/living-room/books/pride-and-prejudice.
-</code></pre></div></div>
-
-<p>From here, it’s very easy to understand the following:</p>
-
-<ul>
-  <li>there are two collections of resources: <code class="language-plaintext highlighter-rouge">bookshelves</code> and <code class="language-plaintext highlighter-rouge">books</code>.</li>
-  <li><code class="language-plaintext highlighter-rouge">books</code> are a subcollection under a bookshelf.</li>
-  <li>The bookshelf in question is <code class="language-plaintext highlighter-rouge">living-room</code>, while the book in question is <code class="language-plaintext highlighter-rouge">pride-and-prejudice</code>.</li>
-</ul>
-
-<p>If we add a prefix, say, <code class="language-plaintext highlighter-rouge">cloud/v1</code>:</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>/cloud/v1/bookshelves/living-room/books/pride-and-prejudice
-</code></pre></div></div>
-
-<p>Now there is some ambiguity: is <code class="language-plaintext highlighter-rouge">v1</code> a cloud? Although this is immediately obvious to a human, to a machine there is no longer a discrete algorithm to extract collections and elements.</p>
-
-<h2 id="addressing-the-problems">Addressing the problems</h2>
-
-<p>Although the above brings up more abstract problems, we need to look at how to resolve them discretely. Thinking through where there are practical challenges:</p>
-
-<h3 id="how-to-reference-a-resource">How to reference a resource</h3>
-
-<p>For a <em>resource reference</em>, the path to the resource is used. Should this resource include the path prefix, or no?</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    # with the prefix
-    book: "/cloud/v1/bookshelves/living-room/books/pride-and-prejudice",
-    # without
-    book: "bookshelves/living-room/books/pride-and-prejudice",
-</code></pre></div></div>
-
-<p>For protobuf APIs in the AEPs, the path of the resource is used directly in operations such as Get / Update / Delete. Therefore, it does not need the prefix.</p>
-
-<p>For <em>REST</em> JSON APIs, the reference will probably, at some point, be used to reconstruct the full path. For example, a backend may perform a GET on the HTTP path of the resource to retrieve information about it. However, resolving that resource reference would require some knowledge of the API domain to begin with, so it wouldn’t be a stretch to <em>also</em> intern the path.</p>
-
-<p>The biggest issue is with <em>full resource paths</em> - examples where a resource references another resource in a different API. However, that too could also be solved by
-including the full path, including the api name, which in turn would also include the path prefix:</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{api name}/{resource path}
-{api.example.com/cloud/v1}/{bookshelves/living-room/books/pride-and-prejudice}
-</code></pre></div></div>
-
-<p>So there are cases well handled as well.</p>
-
-<h2 id="conclusion">Conclusion</h2>
-
-<p>To support subpaths in API, I propose the following:</p>
-
-<ol>
-  <li>full resource paths to other APIs <em>always</em> include the api name: this enables clients to retrieve the resource without knowledge of where the API description of that separate API exists.
-    <ol>
-      <li>alternatively, the API <em>could</em> describe the API name it expects via an annotation. This would allow a client to resolve that path.</li>
-    </ol>
-  </li>
-  <li>modify the API names description to clarify that it can include a sub-path.
-    <ol>
-      <li>this also solves a separate problem, where an API may have resources tightly coupled to a separate path.</li>
-    </ol>
-  </li>
-</ol>]]></content><author><name></name></author><category term="coding" /><summary type="html"><![CDATA[Problem]]></summary></entry></feed>
+<h2 id="references">References</h2>]]></content><author><name></name></author><category term="coding" /><summary type="html"><![CDATA[Like many, I’ve started to get really bullish on the future of local LLMs - the open models and weights are getting better every few weeks. Qualitatively, I think it’s still abundantly clear that local LLMs are not at par with the larger hosted models for my high-priority use cases like coding.]]></summary></entry></feed>
